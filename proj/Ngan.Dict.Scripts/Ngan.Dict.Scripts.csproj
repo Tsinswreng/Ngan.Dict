@@ -2,7 +2,6 @@
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
-		<TargetFramework>net11.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<!-- 各具名腳本保留 Main(ISCtx, CT) 供 dispatcher 呼叫；只有 Program.Main 是 CLR entry point。 -->

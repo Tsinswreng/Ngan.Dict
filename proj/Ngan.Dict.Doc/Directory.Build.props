@@ -1,10 +1,9 @@
 <Project>
+	<!-- MSBuild 只自動採用最近一份 Directory.Build.props；本目錄已有一份，
+	     故必須手動 import 上層 proj/Directory.Build.props（TFM 與共用編譯設定都在那裏）。 -->
+	<Import Project="$(MSBuildThisFileDirectory)../Directory.Build.props" />
 	<PropertyGroup>
-		<TargetFramework>net11.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
 		<PublishAot>true</PublishAot>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	</PropertyGroup>
 	<ItemGroup>
 		<Compile Include='$(MSBuildThisFileDirectory)TypeAlias.cs' />
@@ -33,4 +32,3 @@
 		<ProjectReference Include='$(MSBuildThisFileDirectory)..\..\..\Tsinswreng.CsRefl\proj\Tsinswreng.CsRefl\Tsinswreng.CsRefl.csproj' />
 	</ItemGroup>
 </Project>
-

@@ -1,15 +1,14 @@
 <Project>
+	<!-- MSBuild 只自動採用最近一份 Directory.Build.props；本目錄已有一份，
+	     故必須手動 import 上層 proj/Directory.Build.props（TFM 與共用編譯設定都在那裏）。 -->
+	<Import Project="$(MSBuildThisFileDirectory)../Directory.Build.props" />
 	<PropertyGroup>
 		<OutputType>Library</OutputType>
-		<TargetFramework>net11.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<NoWarn>CS1998</NoWarn>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Compile Include="$(MSBuildThisFileDirectory)TypeAlias.cs"/>
+		<Compile Include="$(MSBuildThisFileDirectory)TypeAlias.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -26,7 +25,6 @@
 		<ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Ngan.Dict.Core\proj\Ngan.Dict.Core\Ngan.Dict.Core.csproj" />
 		<ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Ngan.Dict.Backend\proj\Ngan.Dict.Backend\Ngan.Dict.Backend.csproj" />
 	</ItemGroup>
-
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0"/>

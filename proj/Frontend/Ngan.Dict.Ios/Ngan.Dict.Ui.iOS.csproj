@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <!-- <TargetFramework>net11.0-ios</TargetFramework> -->
-		<TargetFramework>net11.0</TargetFramework> <!-- 姑蔿除 AOT編譯ʹ錯 -->
+		<TargetFramework>$(NetTfm)</TargetFramework> <!-- 姑蔿除 AOT編譯ʹ錯 -->
     <!-- <SupportedOSPlatformVersion>13.0</SupportedOSPlatformVersion> -->
     <Nullable>enable</Nullable>
   </PropertyGroup>

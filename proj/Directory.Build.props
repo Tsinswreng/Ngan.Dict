@@ -1,0 +1,20 @@
+<Project>
+	<!-- 本地庫路徑：`TswgLibsDir` 定義在 Ngan.Dict/TswgLibs.props。
+		 放在最前面，後面的組層 props 才能用 $(TswgLibsDir)。 -->
+	<Import Project="$(MSBuildThisFileDirectory)../TswgLibs.props" />
+
+	<PropertyGroup>
+		<!-- ── 全產品唯一的目標框架宣告 ──
+		     每年升級只改這一行；平台頭（Android／Browser／iOS）各自用
+		     $(NetTfm)-android 這類後綴，不再另寫版本號。
+		     注意：MSBuild 只會自動採用「最近一份」Directory.Build.props，
+		     所以各組的 Directory.Build.props 必須手動 import 本檔。 -->
+		<NetTfm>net11.0</NetTfm>
+		<TargetFramework>$(NetTfm)</TargetFramework>
+
+		<!-- 各專案共用的編譯設定；只有確實需要例外時才在子層覆寫。 -->
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+</Project>

@@ -1,6 +1,7 @@
 <Project>
-	<!-- 本地庫路徑屬性 TswgLibsDir；必須在用到 $(TswgLibsDir) 的 ItemGroup 之前 import。 -->
-	<Import Project="$(MSBuildThisFileDirectory)../../TswgLibs.props" />
+	<!-- MSBuild 只自動採用最近一份 Directory.Build.props；本目錄已有一份，
+	     故必須手動 import 上層 proj/Directory.Build.props（TFM 與共用編譯設定都在那裏）。 -->
+	<Import Project="$(MSBuildThisFileDirectory)../Directory.Build.props" />
 	<ItemGroup>
 		<Compile Include="$(MSBuildThisFileDirectory)TypeAlias.cs" />
 		<Compile Include="$(MSBuildThisFileDirectory)GlobalUsing.cs" />

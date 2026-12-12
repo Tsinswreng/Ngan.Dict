@@ -1,13 +1,10 @@
 <Project>
-	<!-- 本地庫路徑屬性 TswgLibsDir；必須在用到 $(TswgLibsDir) 的 ItemGroup 之前 import。 -->
-	<Import Project="$(MSBuildThisFileDirectory)../../TswgLibs.props" />
+	<!-- MSBuild 只自動採用最近一份 Directory.Build.props；本目錄已有一份，
+	     故必須手動 import 上層 proj/Directory.Build.props（TFM 與共用編譯設定都在那裏）。 -->
+	<Import Project="$(MSBuildThisFileDirectory)../Directory.Build.props" />
 	<PropertyGroup>
 		<AllowMissingPrunePackageData>true</AllowMissingPrunePackageData>
 		<OutputType>Library</OutputType>
-		<TargetFramework>net11.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<!-- <LangVersion>preview<LangVersion/> 設此則報錯 NuGet.targets(186,5): error : 无效的
 框架标识符“”。 -->
 		<NoWarn>CS1998</NoWarn>
@@ -29,9 +26,6 @@
 		<!-- <ProjectReference Include="../../../Tsinswreng.CsCfg/proj/Tsinswreng.CsCfg/Tsinswreng.CsCfg.csproj" /> -->
 		<ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Ngan.Dict.Core\proj\Ngan.Dict.Core\Ngan.Dict.Core.csproj" />
 	</ItemGroup>
-
-
-
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection"/>

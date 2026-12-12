@@ -1,13 +1,10 @@
 <Project>
-	<!-- 本地庫路徑屬性 TswgLibsDir；必須在用到 $(TswgLibsDir) 的 ItemGroup 之前 import。 -->
-	<Import Project="$(MSBuildThisFileDirectory)../../TswgLibs.props" />
+	<!-- MSBuild 只自動採用最近一份 Directory.Build.props；本目錄已有一份，
+	     故必須手動 import 上層 proj/Directory.Build.props（TFM 與共用編譯設定都在那裏）。 -->
+	<Import Project="$(MSBuildThisFileDirectory)../Directory.Build.props" />
 	<PropertyGroup>
 		<AllowMissingPrunePackageData>true</AllowMissingPrunePackageData>
 		<OutputType>Library</OutputType>
-		<TargetFramework>net11.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
 		<!-- 如于此開Aot則publish旹報錯 无法推断属性“SelfContained”的运行时标识符。显式指定 rid。 -->
 		<!-- <PublishAot>true</PublishAot> -->
@@ -21,11 +18,9 @@
 		<GenerateSerializationMetadata>true</GenerateSerializationMetadata>
 	</PropertyGroup>
 
-
 	<PropertyGroup>
 		<InterceptorsNamespaces>$(InterceptorsPreviewNamespaces);Microsoft.EntityFrameworkCore.GeneratedInterceptors</InterceptorsNamespaces>
 	</PropertyGroup>
-
 
 	<ItemGroup>
 		<Compile Include="$(MSBuildThisFileDirectory)TypeAlias.cs" />
@@ -34,5 +29,4 @@
 	<ItemGroup>
 		<ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Ngan.Dict.Core\proj\Ngan.Dict.Core\Ngan.Dict.Core.csproj" />
 	</ItemGroup>
-
 </Project>
