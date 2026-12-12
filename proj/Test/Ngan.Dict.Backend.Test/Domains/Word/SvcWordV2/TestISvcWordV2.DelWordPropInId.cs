@@ -11,13 +11,8 @@ namespace Ngan.Dict.Backend.Test.Domains.Word;
 /// 驗證單詞屬性直接刪除接口確實修改數據庫，而非只在調用端移除狀態。
 public partial class TestISvcWordV2{
 	/// 註冊屬性直接刪除的落庫測試。
-	void RegisterDelWordPropInId(ITestNode Node){
-		var Register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[nameof(ISvcWordV2.DelWordPropInId)]
-		);
-		Register.Register(
+	void RegisterDelWordPropInId(){
+		this.AddTestCase(
 			nameof(DelWordPropInIdShouldSoftDeletePersistedProp),
 			DelWordPropInIdShouldSoftDeletePersistedProp!
 		);

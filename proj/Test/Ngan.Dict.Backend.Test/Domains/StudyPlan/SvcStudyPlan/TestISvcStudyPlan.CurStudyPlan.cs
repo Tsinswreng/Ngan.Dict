@@ -14,21 +14,10 @@ using Ngan.Dict.Core.Infra.IF;
 namespace Ngan.Dict.Backend.Test.Domains.StudyPlan;
 
 public partial class TestISvcStudyPlan{
-	void RegisterCurStudyPlanApis(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcStudyPlan)
-			,[typeof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [
-			nameof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan.SetCurStudyPlanId)
-			,nameof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan.GetCurStudyPlanId)
-			,nameof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan.GetCurJnStudyPlan)
-			,nameof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan.GetCurBoStudyPlan)
-			,nameof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan.GetCurWeightCalctr)
-		];
-		R("CurStudyPlan_SetGet_Id_Roundtrip", async(o)=>{
+	void RegisterCurStudyPlanApis(){
+
+
+		this.AddTestCase("CurStudyPlan_SetGet_Id_Roundtrip", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var sp = new PoStudyPlan{
 				Id = new IdStudyPlan(),
@@ -51,7 +40,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("CurStudyPlan_GetCurJnStudyPlan_Should_OwnerFilter_Children", async(o)=>{
+		this.AddTestCase("CurStudyPlan_GetCurJnStudyPlan_Should_OwnerFilter_Children", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var preFilter = new PoPreFilter{
 				Id = new IdPreFilter(),
@@ -115,7 +104,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("CurStudyPlan_GetCurBoStudyPlan_ParseCacheAndWeight", async(o)=>{
+		this.AddTestCase("CurStudyPlan_GetCurBoStudyPlan_ParseCacheAndWeight", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var pfJson = "{\"Version\":\"1.0.0.0\",\"CoreFilter\":[{\"Fields\":[\"Lang\"],\"Filters\":[{\"Operation\":1,\"ValueType\":1,\"Values\":[\"English\"]}]}],\"PropFilter\":[]}";
 			var waJson = "{\"DfltAddBonus\":123,\"DebuffNumerator\":456}";
@@ -189,7 +178,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("CurStudyPlan_GetCurWeightCalctr_Should_Calc_With_DictArg", async(o)=>{
+		this.AddTestCase("CurStudyPlan_GetCurWeightCalctr_Should_Calc_With_DictArg", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var weightCalculator = new PoWeightCalculator{
 				Id = new IdWeightCalculator(),
@@ -228,15 +217,11 @@ public partial class TestISvcStudyPlan{
 		});
 	}
 
-	void RegisterDirectImplementedMethods(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcStudyPlan)
-			,[typeof(BoStudyPlan), typeof(PreFilter), typeof(DfltWeightCalculator)]
-			,[]
-		);
-		var R = register.Register;
+	void RegisterDirectImplementedMethods(){
 
-		R("PreFilter_FromPo_Should_Parse_Json", async(o)=>{
+
+
+		this.AddTestCase("PreFilter_FromPo_Should_Parse_Json", async(o)=>{
 			var json = "{\"Version\":\"1.0.0.0\",\"CoreFilter\":[{\"Fields\":[\"Lang\"],\"Filters\":[{\"Operation\":1,\"ValueType\":1,\"Values\":[\"English\"]}]}],\"PropFilter\":[]}";
 			var po = new PoPreFilter{
 				Type = EPreFilterType.Json,
@@ -251,7 +236,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BoStudyPlan_FromJnStudyPlan_Should_Map_And_Build_Runtime", async(o)=>{
+		this.AddTestCase("BoStudyPlan_FromJnStudyPlan_Should_Map_And_Build_Runtime", async(o)=>{
 			var jn = new JnStudyPlan{
 				StudyPlan = new PoStudyPlan{Id = new IdStudyPlan(), Owner = _ownerA},
 				PreFilter = new PoPreFilter{
@@ -288,7 +273,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("WeightCalculator_DictOverload_Should_Run_On_EmptyInput", async(o)=>{
+		this.AddTestCase("WeightCalculator_DictOverload_Should_Run_On_EmptyInput", async(o)=>{
 			var calctr = new DfltWeightCalculator();
 			var wr = await calctr.Calc(AsyE<IWordForLearn>(), new Dictionary<str, obj?>{{"Base", 10d}}, CT.None);
 			var data = await ToList((IAsyncEnumerable<IWordWeightResult>)wr.Results!);

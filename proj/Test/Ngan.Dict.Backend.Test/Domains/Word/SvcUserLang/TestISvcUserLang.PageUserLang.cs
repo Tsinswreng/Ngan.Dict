@@ -6,16 +6,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcUserLang{
-	void RegisterPageUserLang(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcUserLang)
-			,[typeof(ISvcUserLang)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcUserLang.PageUserLang)];
+	void RegisterPageUserLang(){
 
-		R("PageUserLang_Should_FilterByOwnerAndSearch_And_OrderByBizUpdatedAtDesc", async(o)=>{
+		this.AddTestCase("PageUserLang_Should_FilterByOwnerAndSearch_And_OrderByBizUpdatedAtDesc", async(o)=>{
 			var req = new ReqPageUserLang{
 				PageQry = new PageQry{
 					PageIdx = 0,

@@ -16,26 +16,24 @@ using Tsinswreng.CsTreeTest;
 
 namespace Ngan.Dict.Windows.Test;
 
+// 進程入口：三步固定——裝配依賴、建樹、跑樹。
 internal class Program{
 	public static IServiceCollection SvcColct = new ServiceCollection();
 	public static IServiceProvider SvcProvdr => Ngan.Dict.Core.Di.SvcProvider;
-	public static async Task Main(string[] args){
+
+	public static async Task<int> Main(string[] args){
 		SvcColct
 			.SetupCore()
 			.SetupLocal()
 			.SetupLocalFrontend()
 		;
-
-		var mgr = WindowsTestMgr.Inst;
-		_ = mgr.InitSvc(SvcColct, sc => {
-			var sp = sc.BuildServiceProvider();
-			Ngan.Dict.Core.Di.SvcProvider = sp;
-			return sp;
-		});
-
+		// 測試類在欄位初始化時就向全局依賴來源取被測對象，故容器必須先就緒。
+		Ngan.Dict.Core.Di.SvcProvider = SvcColct.BuildServiceProvider();
 		AppIniter.Inst.Sp = SvcProvdr;
 		_ = AppIniter.Inst.Init(default).Result;
-		ITestExecutor executor = new TreeTestExecutor();
-		await executor.RunEtPrint(mgr.TestNode);
+
+		var Tree = WindowsTestMgr.MkTree();
+		var Summary = await new TreeTestExecutor().RunEtPrint(Tree);
+		return Summary.Failed > 0 ? 1 : 0;
 	}
 }

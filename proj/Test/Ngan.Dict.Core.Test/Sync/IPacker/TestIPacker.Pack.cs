@@ -7,16 +7,9 @@ using Tsinswreng.CsTempus;
 namespace Ngan.Dict.Core.Test.Sync.IPacker;
 
 public partial class TestIPacker{
-	void RegisterPack(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestIPacker),
-			[typeof(IPacker<JnWord>)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(IPacker<JnWord>.Pack)];
+	void RegisterPack(){
 
-		R("Pack_Should_OutputTextWithStream_And_BeRoundTripReadable", async(o)=>{
+		this.AddTestCase("Pack_Should_OutputTextWithStream_And_BeRoundTripReadable", async(o)=>{
 			var info = new ObjPackInfo{
 				PayloadTypeObj = "gzip+jsonl",
 				CreatedAt = UnixMs.Now(),

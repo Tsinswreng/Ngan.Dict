@@ -9,20 +9,11 @@ using Ngan.Dict.Core.Infra.IF;
 namespace Ngan.Dict.Server.Test.Domains.User.Svc;
 
 public partial class TestISvcUser{
-	public void RegisterAddLoginLogout(ITestNode node){
-		var register = node.MkTestFnRegister(
-			typeof(TestISvcUser),
-			[typeof(Ngan.Dict.Core.Shared.User.Svc.ISvcUser)],
-			[
-				nameof(Ngan.Dict.Core.Shared.User.Svc.ISvcUser.AddUser),
-				nameof(Ngan.Dict.Core.Shared.User.Svc.ISvcUser.Login),
-				nameof(Ngan.Dict.Core.Shared.User.Svc.ISvcUser.Logout)
-			],
-			nameof(TestISvcUser)
-		);
-		var R = register.Register;
+	public void RegisterAddLoginLogout(){
 
-		R("AddUser_LoginByEmail_Logout_Should_Work", async(o)=>{
+
+
+		this.AddTestCase(nameof(TestISvcUser) + "AddUser_LoginByEmail_Logout_Should_Work", async(o)=>{
 			var email = $"{_token}@example.com";
 			var uniqName = $"{_token}_user";
 			var password = "P@ssw0rd_123456";

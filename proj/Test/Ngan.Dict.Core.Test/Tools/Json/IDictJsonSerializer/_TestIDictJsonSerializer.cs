@@ -11,7 +11,7 @@ using Tsinswreng.CsTreeTest;
 
 namespace Ngan.Dict.Core.Test.Tools.Json.IDictJsonSerializer;
 
-public partial class TestIDictJsonSerializer: ITester{
+public partial class TestIDictJsonSerializer: Tester{
 	private static AppJsonSerializer Ser => AppJsonSerializer.Inst;
 
 	private static JnWord MkSampleJnWord(
@@ -90,10 +90,8 @@ public partial class TestIDictJsonSerializer: ITester{
 		};
 	}
 
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node ??= new TestNode();
-		RegisterToDictJson(Node);
-		RegisterFromDictJson(Node);
-		return Node;
+	public override void Init(){
+		RegisterToDictJson();
+		RegisterFromDictJson();
 	}
 }

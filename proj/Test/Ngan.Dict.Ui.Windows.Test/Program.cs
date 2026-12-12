@@ -29,8 +29,11 @@ internal class Program{
 	public static IServiceCollection SvcColct = new ServiceCollection();
 	public static IServiceProvider SvcProvdr => Ngan.Dict.Core.Di.SvcProvider;
 
+	// 由 UI 執行緒寫、由 Main 在主機結束後讀，用來決定進程退出碼。
+	static int FailedCount = 0;
+
 	[STAThread]
-	public static void Main(string[] args){
+	public static int Main(string[] args){
 		var lifetime = new ClassicDesktopStyleApplicationLifetime(){ Args = args };
 		AppBuilder.Configure<TestApp>()
 			.UsePlatformDetect()
@@ -44,19 +47,18 @@ internal class Program{
 		;
 		SvcColct.AddSingleton<IAudioPlayer, FakeAudioPlayer>();
 
-		var mgr = UiWindowsTestMgr.Inst;
-		_ = mgr.InitSvc(SvcColct, sc => {
-			var sp = sc.BuildServiceProvider();
-			Ngan.Dict.Core.Di.SvcProvider = sp;
-			App.SetSvcProvider(sp);
-			AppIniter.Inst.Sp = sp;
-			_ = AppIniter.Inst.Init(default).Result;
+		var sp = SvcColct.BuildServiceProvider();
+		Ngan.Dict.Core.Di.SvcProvider = sp;
+		App.SetSvcProvider(sp);
+		AppIniter.Inst.Sp = sp;
+		_ = AppIniter.Inst.Init(default).Result;
 
-			var sp2 = sc.BuildServiceProvider();
-			Ngan.Dict.Core.Di.SvcProvider = sp2;
-			App.SetSvcProvider(sp2);
-			return sp2;
-		});
+		var sp2 = SvcColct.BuildServiceProvider();
+		Ngan.Dict.Core.Di.SvcProvider = sp2;
+		App.SetSvcProvider(sp2);
+
+		// 測試類在欄位初始化時就向全局依賴來源取被測對象，故容器就緒後才建樹。
+		var Tree = UiWindowsTestMgr.MkTree();
 
 		lifetime.MainWindow = new MainWindow();
 
@@ -69,14 +71,17 @@ internal class Program{
 			try{
 				_ = MainView.Inst;
 				ITestExecutor Executor = new TreeTestExecutor();
-				await Executor.RunEtPrint(mgr.TestNode);
+				var Summary = await Executor.RunEtPrint(Tree);
+				FailedCount = Summary.Failed;
 			}catch(Exception Ex){
 				Console.Error.WriteLine(Ex);
+				FailedCount = int.MaxValue;
 			}
 			lifetime.Shutdown();
 		});
 
 		lifetime.Start(args);
+		return FailedCount > 0 ? 1 : 0;
 	}
 
 	private sealed class TestApp: Application{

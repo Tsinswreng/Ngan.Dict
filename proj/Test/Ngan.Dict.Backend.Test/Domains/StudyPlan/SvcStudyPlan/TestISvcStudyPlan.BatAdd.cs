@@ -8,12 +8,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.StudyPlan;
 
 public partial class TestISvcStudyPlan{
-	void RegisterBatAddPreFilter(ITestNode Node){
-		var register = Node.MkTestFnRegister(typeof(TestISvcStudyPlan), [typeof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan)], []);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan.OrdAddPreFilter)];
+	void RegisterBatAddPreFilter(){
 
-		R("BatAddPreFilter_Should_ForceOwner_FromUser", async(o)=>{
+
+
+		this.AddTestCase("BatAddPreFilter_Should_ForceOwner_FromUser", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var rows = new[]{
 				new PoPreFilter{Id = new IdPreFilter(), Owner = _ownerB, UniqName = _token + "_svc_add_pf_1", Descr = "svc_pf_1", BizUpdatedAt = 9101},
@@ -34,12 +33,11 @@ public partial class TestISvcStudyPlan{
 		});
 	}
 
-	void RegisterBatAddWeightArg(ITestNode Node){
-		var register = Node.MkTestFnRegister(typeof(TestISvcStudyPlan), [typeof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan)], []);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan.OrdAddWeightArg)];
+	void RegisterBatAddWeightArg(){
 
-		R("BatAddWeightArg_Should_ForceOwner_FromUser", async(o)=>{
+
+
+		this.AddTestCase("BatAddWeightArg_Should_ForceOwner_FromUser", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var rows = new[]{
 				new PoWeightArg{Id = new IdWeightArg(), Owner = _ownerB, UniqName = _token + "_svc_add_wa_1", Descr = "svc_wa_1", BizUpdatedAt = 9201},
@@ -60,12 +58,11 @@ public partial class TestISvcStudyPlan{
 		});
 	}
 
-	void RegisterBatAddWeightCalculator(ITestNode Node){
-		var register = Node.MkTestFnRegister(typeof(TestISvcStudyPlan), [typeof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan)], []);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan.OrdAddWeightCalculator)];
+	void RegisterBatAddWeightCalculator(){
 
-		R("BatAddWeightCalculator_Should_ForceOwner_FromUser", async(o)=>{
+
+
+		this.AddTestCase("BatAddWeightCalculator_Should_ForceOwner_FromUser", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var rows = new[]{
 				new PoWeightCalculator{Id = new IdWeightCalculator(), Owner = _ownerB, UniqName = _token + "_svc_add_wc_1", Descr = "svc_wc_1"},

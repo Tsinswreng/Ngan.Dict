@@ -13,7 +13,7 @@ using Ngan.Dict.Core.Tools.Json;
 
 namespace Ngan.Dict.Backend.Test.Domains.StudyPlan;
 
-public partial class TestISvcStudyPlan: ITester{
+public partial class TestISvcStudyPlan: Tester{
 	IdUser _ownerA = new IdUser();
 	IdUser _ownerB = new IdUser();
 	str _token = "";
@@ -31,80 +31,38 @@ public partial class TestISvcStudyPlan: ITester{
 	readonly IJsonSerializer JsonS = GetRSvc<IJsonSerializer>();
 
 
-	public ITestNode RegisterTestsInto(ITestNode? Test){
-		Test ??= new TestNode();
-		Test.Ordered = true;
+	public override void Init(){
+		TestNode.Ordered = true;
 
-		var register = Test.MkTestFnRegister(
-			typeof(TestISvcStudyPlan)
-			,[
-				typeof(ISvcStudyPlan)
-				,typeof(IRepo<PoStudyPlan, IdStudyPlan>)
-				,typeof(IRepo<PoWeightArg, IdWeightArg>)
-				,typeof(IRepo<PoWeightCalculator, IdWeightCalculator>)
-				,typeof(IRepo<PoPreFilter, IdPreFilter>)
-			]
-			,[]
-			,nameof(TestISvcStudyPlan)
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [
-			nameof(ISvcStudyPlan.PageStudyPlan)
-			,nameof(ISvcStudyPlan.PageWeightArg)
-			,nameof(ISvcStudyPlan.PageWeightCalculator)
-			,nameof(ISvcStudyPlan.PagePreFilter)
-			,nameof(ISvcStudyPlan.OrdAddPreFilter)
-			,nameof(ISvcStudyPlan.OrdAddWeightArg)
-			,nameof(ISvcStudyPlan.OrdAddWeightCalculator)
-			,nameof(ISvcStudyPlan.SetCurStudyPlanId)
-			,nameof(ISvcStudyPlan.GetCurStudyPlanId)
-			,nameof(ISvcStudyPlan.GetCurJnStudyPlan)
-			,nameof(ISvcStudyPlan.GetCurBoStudyPlan)
-			,nameof(ISvcStudyPlan.GetCurWeightCalctr)
-			,nameof(ISvcStudyPlan.GetDfltStudyPlan)
-			,nameof(ISvcStudyPlan.EnsureCurStudyPlan)
-			,nameof(ISvcStudyPlan.OrdUpdPreFilter)
-			,nameof(ISvcStudyPlan.OrdUpdWeightArg)
-			,nameof(ISvcStudyPlan.OrdUpdWeightCalculator)
-			,nameof(ISvcStudyPlan.OrdUpdStudyPlan)
-			,nameof(ISvcStudyPlan.OrdSoftDelPreFilter)
-			,nameof(ISvcStudyPlan.OrdSoftDelWeightArg)
-			,nameof(ISvcStudyPlan.OrdSoftDelWeightCalculator)
-			,nameof(ISvcStudyPlan.OrdSoftDelStudyPlan)
-			,nameof(ISvcStudyPlan.RestoreBuiltinStudyPlan)
-			,nameof(ISvcStudyPlan.SyncWeightArg)
-			,nameof(ISvcStudyPlan.SyncWeightCalculator)
-			,nameof(ISvcStudyPlan.SyncPreFilter)
-			,nameof(ISvcStudyPlan.SyncStudyPlan)
-		];
 
-		R("StudyPlan_Setup_InsertSeedData", async(o)=>{
+
+
+		this.AddTestCase(nameof(TestISvcStudyPlan) + "StudyPlan_Setup_InsertSeedData", async(o)=>{
 			await InsertSeedData();
 			return NIL;
 		});
 
-		RegisterPageStudyPlan(Test);
-		RegisterPagePreFilter(Test);
-		RegisterPageWeightArg(Test);
-		RegisterPageWeightCalculator(Test);
-		RegisterBatAddPreFilter(Test);
-		RegisterBatAddWeightArg(Test);
-		RegisterBatAddWeightCalculator(Test);
-		RegisterConflictErrCases(Test);
-		RegisterCurStudyPlanApis(Test);
-		RegisterBuiltinAndEnsureApis(Test);
-		RegisterUpdateSoftDeleteAndRestoreApis(Test);
-		RegisterDirectImplementedMethods(Test);
-		RegisterSyncWeightArg(Test);
-		RegisterSyncWeightCalculator(Test);
-		RegisterSyncPreFilter(Test);
-		RegisterSyncStudyPlan(Test);
-		R("StudyPlan_Cleanup_AllInsertedData", async(o)=>{
+		RegisterPageStudyPlan();
+		RegisterPagePreFilter();
+		RegisterPageWeightArg();
+		RegisterPageWeightCalculator();
+		RegisterBatAddPreFilter();
+		RegisterBatAddWeightArg();
+		RegisterBatAddWeightCalculator();
+		RegisterConflictErrCases();
+		RegisterCurStudyPlanApis();
+		RegisterBuiltinAndEnsureApis();
+		RegisterUpdateSoftDeleteAndRestoreApis();
+		RegisterDirectImplementedMethods();
+		RegisterSyncWeightArg();
+		RegisterSyncWeightCalculator();
+		RegisterSyncPreFilter();
+		RegisterSyncStudyPlan();
+		this.AddTestCase(nameof(TestISvcStudyPlan) + "StudyPlan_Cleanup_AllInsertedData", async(o)=>{
 			await CleanupData();
 			return NIL;
 		});
 
-		return Test;
 	}
 
 	Task<TRtn> RunNoTxn<TRtn>(Func<IDbFnCtx, Task<TRtn>> Fn){

@@ -8,16 +8,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcNormLangToUserLang{
-	void RegisterBatSoftDelNormLangToUserLang(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcNormLangToUserLang),
-			[typeof(ISvcNormLangToUserLang)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcNormLangToUserLang.BatSoftDelNormLangToUserLang)];
+	void RegisterBatSoftDelNormLangToUserLang(){
 
-		R("BatSoftDelNormLangToUserLang_Should_SoftDeleteAndHideFromGet", async(o)=>{
+		this.AddTestCase("BatSoftDelNormLangToUserLang_Should_SoftDeleteAndHideFromGet", async(o)=>{
 			var row = new PoNormLangToUserLang{
 				Id = new IdNormLangToUserLang(),
 				Owner = _ownerA,
@@ -53,7 +46,7 @@ public partial class TestISvcNormLangToUserLang{
 			return NIL;
 		});
 
-		R("BatSoftDelNormLangToUserLang_Should_ThrowPermissionDenied_WhenOwnerMismatch", async(o)=>{
+		this.AddTestCase("BatSoftDelNormLangToUserLang_Should_ThrowPermissionDenied_WhenOwnerMismatch", async(o)=>{
 			var row = new PoNormLangToUserLang{
 				Id = new IdNormLangToUserLang(),
 				Owner = _ownerB,

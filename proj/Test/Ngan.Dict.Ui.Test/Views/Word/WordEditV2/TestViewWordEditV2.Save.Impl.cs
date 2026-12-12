@@ -8,21 +8,15 @@ using Ngan.Dict.Ui.Views.Word.WordEditV2;
 using Tsinswreng.CsTempus;
 using Tsinswreng.CsTools;
 using Tsinswreng.CsTreeTest;
+using Tsinswreng.CsCore;
 
 /// 實現單詞編輯頁的新增、修改及輸入校驗功能測試。
 public partial class TestViewWordEditV2{
 	/// 註冊以 `VmWordEditV2.Save` 為核心的完整表單操作用例。
-	public partial void RegisterSave(ITestNode Node){
-		var Register = Node.MkTestFnRegister(
-			typeof(TestViewWordEditV2)
-			,[typeof(ViewWordEditV2), typeof(VmWordEditV2)]
-			,[nameof(VmWordEditV2.Save)]
-			,nameof(TestViewWordEditV2)
-		);
-		var R = Register.Register;
-		R(nameof(Add_New_Word_Through_Form_Should_Persist_Input), Add_New_Word_Through_Form_Should_Persist_Input!);
-		R(nameof(Edit_Existing_Word_Through_Form_Should_Update_Seed_Data), Edit_Existing_Word_Through_Form_Should_Update_Seed_Data!);
-		R(nameof(Save_With_Empty_Head_Should_Reject_Operation_Without_Data_Change), Save_With_Empty_Head_Should_Reject_Operation_Without_Data_Change!);
+	public partial void RegisterSave(){
+		this.AddTestCase(nameof(TestViewWordEditV2) + nameof(Add_New_Word_Through_Form_Should_Persist_Input), Add_New_Word_Through_Form_Should_Persist_Input!);
+		this.AddTestCase(nameof(TestViewWordEditV2) + nameof(Edit_Existing_Word_Through_Form_Should_Update_Seed_Data), Edit_Existing_Word_Through_Form_Should_Update_Seed_Data!);
+		this.AddTestCase(nameof(TestViewWordEditV2) + nameof(Save_With_Empty_Head_Should_Reject_Operation_Without_Data_Change), Save_With_Empty_Head_Should_Reject_Operation_Without_Data_Change!);
 	}
 
 	/// 由真實輸入控件提交新增資料，並以資料庫內容作為最終成功條件。

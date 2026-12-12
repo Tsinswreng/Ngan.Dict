@@ -8,18 +8,13 @@ using Ngan.Dict.Ui.Views.Word.WordEditV2;
 using Tsinswreng.CsTempus;
 using Tsinswreng.CsTools;
 using Tsinswreng.CsTreeTest;
+using Tsinswreng.CsCore;
 
 /// 實現單詞編輯頁的刪除功能測試。
 public partial class TestViewWordEditV2{
 	/// 註冊以 `VmWordEditV2.Delete` 為核心的真實按鈕操作用例。
-	public partial void RegisterDelete(ITestNode Node){
-		var Register = Node.MkTestFnRegister(
-			typeof(TestViewWordEditV2)
-			,[typeof(ViewWordEditV2), typeof(VmWordEditV2)]
-			,[nameof(VmWordEditV2.Delete)]
-			,nameof(TestViewWordEditV2)
-		);
-		Register.Register(
+	public partial void RegisterDelete(){
+		this.AddTestCase(nameof(TestViewWordEditV2) + 
 			nameof(Delete_Existing_Word_Through_Button_Should_Soft_Delete_Seed_Data)
 			,Delete_Existing_Word_Through_Button_Should_Soft_Delete_Seed_Data!
 		);

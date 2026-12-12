@@ -12,16 +12,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterHardDelSoftDeleted(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.HardDelSoftDeleted)];
+	void RegisterHardDelSoftDeleted(){
 
-		R("HardDelSoftDeleted_Should_Remove_SoftDeletedRoot_Only", async(o)=>{
+		this.AddTestCase("HardDelSoftDeleted_Should_Remove_SoftDeletedRoot_Only", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_hard_del_soft_" + Guid.NewGuid().ToString("N");
 			var alive = new PoWord{
@@ -104,7 +97,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("HardDelSoftDeleted_Should_Remove_Only_SoftDeletedAssets_Of_AliveRoot", async(o)=>{
+		this.AddTestCase("HardDelSoftDeleted_Should_Remove_Only_SoftDeletedAssets_Of_AliveRoot", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_hard_del_soft_asset_" + Guid.NewGuid().ToString("N");
 			var word = new PoWord{

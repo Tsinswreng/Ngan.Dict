@@ -5,11 +5,12 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
-	
+
 	<ItemGroup>
 		<ProjectReference Include="../Ngan.Dict.Server/Ngan.Dict.Server.csproj" />
 		<ProjectReference Include="../Ngan.Dict.Server.Http/Ngan.Dict.Server.Http.csproj" />
-		<ProjectReference Include="../../../Ngan.Dict.Test/proj/Ngan.Dict.Test/Ngan.Dict.Test.csproj" />
+		<ProjectReference Include="../Ngan.Dict.Core.Test/Ngan.Dict.Core.Test.csproj" />
+		<ProjectReference Include="../Ngan.Dict.Backend.Test/Ngan.Dict.Backend.Test.csproj" />
 	</ItemGroup>
 
 </Project>

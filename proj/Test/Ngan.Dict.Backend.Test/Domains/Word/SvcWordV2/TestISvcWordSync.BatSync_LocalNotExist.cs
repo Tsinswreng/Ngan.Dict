@@ -15,16 +15,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterSyncLocalNotExist(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordSync)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordSync.OrdSync_LocalNotExist)];
+	void RegisterSyncLocalNotExist(){
 
-		R("BatSync_LocalNotExist_Should_InsertRemoteWordAndAssets", async(o)=>{
+
+
+		this.AddTestCase("BatSync_LocalNotExist_Should_InsertRemoteWordAndAssets", async(o)=>{
 			if(SvcWordV2 is not ISvcWordSync sync){
 				throw new Exception("ISvcWordV2 implementation should also implement ISvcWordSync");
 			}

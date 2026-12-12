@@ -4,18 +4,10 @@ using Jeffijoe.MessageFormat;
 
 namespace Ngan.Dict.Core.Test.Lib.MsgFmt;
 
-public partial class TestMsgFmt: ITester{
+public partial class TestMsgFmt: Tester{
 	MessageFormatter MsgFmt = new();
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node??=new TestNode();
-		var register = Node.MkTestFnRegister(
-			typeof(TestMsgFmt)
-			,[typeof(TestMsgFmt)]
-			,[nameof(MessageFormatter.FormatMessage)]
-			,nameof(TestMsgFmt) + "."
-		);
-		var R = register.Register;
-		R("SimpleCondition", async(o)=>{
+	public override void Init(){
+		this.AddTestCase(nameof(TestMsgFmt) + "." + "SimpleCondition", async(o)=>{
 			var template = "there are {0, plural, =0 {zero} =1 {one} =2 {two} other {#}}";
 			{
 				var got = MsgFmt.FormatMessage(template, new Dictionary<str, obj?>(){
@@ -28,6 +20,5 @@ public partial class TestMsgFmt: ITester{
 			return NIL;
 		});
 		
-		return Node;
 	}
 }

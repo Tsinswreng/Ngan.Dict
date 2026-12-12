@@ -12,16 +12,9 @@ public partial class TestRepo{
 	readonly List<IdKv> _getAllIds = new();
 	IdKv? _getAllSoftDeletedId = null;
 
-	void RegisterGetAll(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestRepo)
-			,[typeof(IRepo<PoKv, IdKv>)]
-			,[]
-		);
-		var R = register.Register;
+	void RegisterGetAll(){
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdAdd)];
-		R("GetAll_Insert_Multi", async(o)=>{
+		this.AddTestCase("GetAll_Insert_Multi", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var ents = new List<PoKv>();
 				for(var i = 0; i < 3; i++){
@@ -47,8 +40,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.SoftDelInId)];
-		R("GetAll_SoftDelete_One", async(o)=>{
+		this.AddTestCase("GetAll_SoftDelete_One", async(o)=>{
 			if(_getAllSoftDeletedId is null){
 				throw new Exception("GetAll_Insert_Multi not executed");
 			}
@@ -61,8 +53,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.GetAll)];
-		R("GetAll_Should_Exclude_SoftDeleted", async(o)=>{
+		this.AddTestCase("GetAll_Should_Exclude_SoftDeleted", async(o)=>{
 			if(_getAllIds.Count == 0 || _getAllSoftDeletedId is null){
 				throw new Exception("GetAll_Insert_Multi not executed");
 			}
@@ -87,8 +78,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.GetAllWithDel)];
-		R("GetAllWithDel_Should_Include_SoftDeleted", async(o)=>{
+		this.AddTestCase("GetAllWithDel_Should_Include_SoftDeleted", async(o)=>{
 			if(_getAllIds.Count == 0 || _getAllSoftDeletedId is null){
 				throw new Exception("GetAll_Insert_Multi not executed");
 			}
@@ -115,8 +105,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdHardDelById)];
-		R("GetAll_Cleanup_HardDelete", async(o)=>{
+		this.AddTestCase("GetAll_Cleanup_HardDelete", async(o)=>{
 			if(_getAllIds.Count == 0){
 				return NIL;
 			}

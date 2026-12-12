@@ -13,7 +13,7 @@ using Tsinswreng.CsTools;
 
 namespace Ngan.Dict.Core.Test.Tools.Json.AppJsonSerializerTests;
 
-public partial class TestAppJsonSerializer: ITester{
+public partial class TestAppJsonSerializer: Tester{
 	private readonly IJsonSerializer JsonSerializer = GetRSvc<IJsonSerializer>();
 
 	private static JnWord MkSampleJnWord(
@@ -63,10 +63,8 @@ public partial class TestAppJsonSerializer: ITester{
 		return dict;
 	}
 
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node ??= new TestNode();
-		RegisterStringify(Node);
-		RegisterParse(Node);
-		return Node;
+	public override void Init(){
+		RegisterStringify();
+		RegisterParse();
 	}
 }

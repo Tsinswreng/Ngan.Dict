@@ -12,21 +12,22 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<!-- <ProjectReference Include="../../../Tsinswreng.CsTreeTest/proj/Tsinswreng.CsTreeTest/Tsinswreng.CsTreeTest.csproj" /> -->
-		<PackageReference Include="Tsinswreng.CsTreeTest" Version="0.1.1-alpha" />
-		<PackageReference Include="Tsinswreng.CsCore" Version="0.0.1-alpha" />
-		<PackageReference Include="Tsinswreng.CsTools" Version="0.0.1-alpha" />
-		<PackageReference Include="Tsinswreng.CsCfg" Version="0.0.1-alpha" />
-		<ProjectReference Include="$(MSBuildThisFileDirectory)..\..\..\Tsinswreng.CsSql\proj\Tsinswreng.CsSql\Tsinswreng.CsSql.csproj" />
-		<!-- <ProjectReference Include="../../../Tsinswreng.AvlnTools/proj/Tsinswreng.AvlnTools/Tsinswreng.AvlnTools.csproj" /> -->
-		<!-- <ProjectReference Include="../../../Tsinswreng.CsCore/proj/Tsinswreng.CsCore/Tsinswreng.CsCore.csproj" /> -->
-		<!-- <ProjectReference Include="../../../Tsinswreng.CsTools/proj/Tsinswreng.CsTools/Tsinswreng.CsTools.csproj" /> -->
-		<!-- <ProjectReference Include="../../../Tsinswreng.CsCfg/proj/Tsinswreng.CsCfg/Tsinswreng.CsCfg.csproj" /> -->
-		<ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Ngan.Dict.Core\proj\Ngan.Dict.Core\Ngan.Dict.Core.csproj" />
-		<ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Ngan.Dict.Backend\proj\Ngan.Dict.Backend\Ngan.Dict.Backend.csproj" />
+		<!-- 測試框架一律走本地 CsTreeTest（0.2.0-alpha）。
+		     NuGet 上的 0.1.1-alpha 用的是舊接口（ITester/DiEtTestMgr/RegisterTestsInto），
+		     與本地新接口不兼容，故不得再引用。 -->
+		<ProjectReference Include="$(TswgLibsDir)CsTreeTest/proj/Tsinswreng.CsTreeTest/Tsinswreng.CsTreeTest.csproj" />
+		<!-- 這三件是測試工程的公共地基；走本地引用，避免 NuGet alpha 與本地 API 漂移。 -->
+		<ProjectReference Include="$(TswgLibsDir)CsCore/proj/Tsinswreng.CsCore/Tsinswreng.CsCore.csproj" />
+		<ProjectReference Include="$(TswgLibsDir)CsTools/proj/Tsinswreng.CsTools/Tsinswreng.CsTools.csproj" />
+		<ProjectReference Include="$(TswgLibsDir)CsCfg/proj/Tsinswreng.CsCfg/Tsinswreng.CsCfg.csproj" />
+		<ProjectReference Include="$(TswgLibsDir)CsSql/proj/Tsinswreng.CsSql/Tsinswreng.CsSql.csproj" />
+		<!-- 產品程序集：以下相對路徑以「專案檔所在目錄」為基準（proj/Test/<專案>/），
+		     故 $(MSBuildThisFileDirectory)（= proj/Test/）要再往上一層到 proj/。 -->
+		<ProjectReference Include="$(MSBuildThisFileDirectory)../Ngan.Dict.Core/Ngan.Dict.Core.csproj" />
+		<ProjectReference Include="$(MSBuildThisFileDirectory)../Ngan.Dict.Backend/Ngan.Dict.Backend.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0"/>
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
 	</ItemGroup>
 </Project>

@@ -5,16 +5,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcNormLangToUserLang{
-	void RegisterGetUserLangByNormLang(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcNormLangToUserLang),
-			[typeof(ISvcNormLangToUserLang)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcNormLangToUserLang.GetUserLangByNormLang)];
+	void RegisterGetUserLangByNormLang(){
 
-		R("GetUserLangByNormLang_Should_ReturnMappedUserLang_ForOwner", async(o)=>{
+		this.AddTestCase("GetUserLangByNormLang_Should_ReturnMappedUserLang_ForOwner", async(o)=>{
 			var got = await SvcNormLangToUserLang.GetUserLangByNormLang(
 				MkUserCtx(_ownerA),
 				ELangIdentType.Bcp47,
@@ -27,7 +20,7 @@ public partial class TestISvcNormLangToUserLang{
 			return NIL;
 		});
 
-		R("GetUserLangByNormLang_Should_ReturnNull_WhenOnlyOtherOwnerHasMapping", async(o)=>{
+		this.AddTestCase("GetUserLangByNormLang_Should_ReturnNull_WhenOnlyOtherOwnerHasMapping", async(o)=>{
 			var got = await SvcNormLangToUserLang.GetUserLangByNormLang(
 				MkUserCtx(_ownerA),
 				ELangIdentType.Bcp47,

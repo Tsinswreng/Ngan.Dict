@@ -9,16 +9,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcUserLang{
-	void RegisterAddAllUnregisteredUserLangs(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcUserLang)
-			,[typeof(ISvcUserLang)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcUserLang.AddAllUnregisteredUserLangs)];
+	void RegisterAddAllUnregisteredUserLangs(){
 
-		R("AddAllUnregisteredUserLangs_Should_AddMissingOnly_AndBeIdempotent", async(o)=>{
+		this.AddTestCase("AddAllUnregisteredUserLangs_Should_AddMissingOnly_AndBeIdempotent", async(o)=>{
 			var langA = _token + "_addall_a";
 			var langB = _token + "_addall_b";
 			var words = new[]{

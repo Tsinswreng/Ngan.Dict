@@ -5,16 +5,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcNormLang{
-	void RegisterBatGetNormLangByTypeCode(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcNormLang),
-			[typeof(ISvcNormLang)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcNormLang.OrdGetNormLangByTypeCode)];
+	void RegisterBatGetNormLangByTypeCode(){
 
-		R("BatGetNormLangByTypeCode_Should_ReturnRowsByOwnerAndKeepInputOrder", async(o)=>{
+		this.AddTestCase("BatGetNormLangByTypeCode_Should_ReturnRowsByOwnerAndKeepInputOrder", async(o)=>{
 			var got = SvcNormLang.OrdGetNormLangByTypeCode(
 				MkUserCtx(_ownerA),
 				AsyE(
@@ -40,7 +33,7 @@ public partial class TestISvcNormLang{
 			return NIL;
 		});
 
-		R("BatGetNormLangByTypeCode_Should_IsolateByOwner", async(o)=>{
+		this.AddTestCase("BatGetNormLangByTypeCode_Should_IsolateByOwner", async(o)=>{
 			var got = await SvcNormLang.OrdGetNormLangByTypeCode(
 				MkUserCtx(_ownerA),
 				AsyE((ELangIdentType.Bcp47, _token + "_de_de")),

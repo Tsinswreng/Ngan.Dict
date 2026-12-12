@@ -13,16 +13,9 @@ public partial class TestRepo{
 	readonly List<PoKv> _batInsertEnts = new();
 	readonly List<IdKv> _batInsertIds = new();
 
-	void RegisterBatInsert(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestRepo)
-			,[typeof(IRepo<PoKv, IdKv>)]
-			,[]
-		);
-		var R = register.Register;
+	void RegisterBatInsert(){
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdAdd)];
-		R("BatInsert_Insert_Multi", async(o)=>{
+		this.AddTestCase("BatInsert_Insert_Multi", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var ents = new List<PoKv>();
 				for(var i = 0; i < 3; i++){
@@ -50,8 +43,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)];
-		R("BatInsert_Verify_BatSlctById", async(o)=>{
+		this.AddTestCase("BatInsert_Verify_BatSlctById", async(o)=>{
 			if(_batInsertIds.Count == 0){
 				throw new Exception("BatInsert_Insert_Multi not executed or no ids recorded");
 			}
@@ -82,8 +74,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.GetInIdWithDel)];
-		R("BatInsert_Verify_SlctManyInIdsWithDel", async(o)=>{
+		this.AddTestCase("BatInsert_Verify_SlctManyInIdsWithDel", async(o)=>{
 			if(_batInsertIds.Count == 0){
 				throw new Exception("BatInsert_Insert_Multi not executed or no ids recorded");
 			}
@@ -111,11 +102,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [
-			nameof(IRepo<PoKv, IdKv>.OrdHardDelById)
-			,nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)
-		];
-		R("BatInsert_Cleanup_HardDelete", async(o)=>{
+		this.AddTestCase("BatInsert_Cleanup_HardDelete", async(o)=>{
 			if(_batInsertIds.Count == 0){
 				return NIL;
 			}

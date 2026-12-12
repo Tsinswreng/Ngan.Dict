@@ -10,16 +10,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterSyncNoChange(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordSync)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordSync.OrdSync_NoChange)];
+	void RegisterSyncNoChange(){
 
-		R("BatSync_NoChange_Should_NoOp", async(o)=>{
+
+
+		this.AddTestCase("BatSync_NoChange_Should_NoOp", async(o)=>{
 			if(SvcWordV2 is not ISvcWordSync sync){
 				throw new Exception("ISvcWordV2 implementation should also implement ISvcWordSync");
 			}

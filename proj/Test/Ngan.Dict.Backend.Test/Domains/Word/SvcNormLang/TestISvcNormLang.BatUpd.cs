@@ -9,16 +9,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcNormLang{
-	void RegisterBatUpdNormLang(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcNormLang),
-			[typeof(ISvcNormLang)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcNormLang.OrdUpdNormLang)];
+	void RegisterBatUpdNormLang(){
 
-		R("BatUpdNormLang_Should_UpdateOwnedRow_AndTouchBizUpdatedAt", async(o)=>{
+		this.AddTestCase("BatUpdNormLang_Should_UpdateOwnedRow_AndTouchBizUpdatedAt", async(o)=>{
 			var row = new PoNormLang{
 				Id = new IdNormLang(),
 				Owner = _ownerA,
@@ -59,7 +52,7 @@ public partial class TestISvcNormLang{
 			return NIL;
 		});
 
-		R("BatUpdNormLang_Should_ThrowPermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
+		this.AddTestCase("BatUpdNormLang_Should_ThrowPermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
 			var mine = new PoNormLang{
 				Id = new IdNormLang(),
 				Owner = _ownerA,
@@ -117,7 +110,7 @@ public partial class TestISvcNormLang{
 			return NIL;
 		});
 
-		R("BatUpdNormLang_Should_ThrowDataIllegalOrConflict_OnUniqConflict", async(o)=>{
+		this.AddTestCase("BatUpdNormLang_Should_ThrowDataIllegalOrConflict_OnUniqConflict", async(o)=>{
 			var code1 = _token + "_upd_conflict_1";
 			var code2 = _token + "_upd_conflict_2";
 			var row1 = new PoNormLang{

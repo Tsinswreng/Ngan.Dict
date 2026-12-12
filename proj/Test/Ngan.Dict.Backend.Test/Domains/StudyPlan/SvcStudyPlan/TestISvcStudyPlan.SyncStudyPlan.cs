@@ -11,16 +11,9 @@ using Tsinswreng.CsTempus;
 namespace Ngan.Dict.Backend.Test.Domains.StudyPlan;
 
 public partial class TestISvcStudyPlan{
-	void RegisterSyncStudyPlan(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcStudyPlan),
-			[typeof(ISvcStudyPlan)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcStudyPlan.SyncStudyPlan)];
+	void RegisterSyncStudyPlan(){
 
-		R("SyncStudyPlan_Should_InsertAndUpdate_ById", async(o)=>{
+		this.AddTestCase("SyncStudyPlan_Should_InsertAndUpdate_ById", async(o)=>{
 			var ctx = MkUserCtx(_ownerA);
 			var token = _token + "_sync_sp_" + Guid.NewGuid().ToString("N");
 			var pf = new PoPreFilter{

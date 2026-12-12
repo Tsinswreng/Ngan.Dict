@@ -6,16 +6,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Server.Test.Domains.User.Http;
 
 public partial class TestCtrlrUser{
-	public void RegisterLogin(ITestNode node){
-		var register = node.MkTestFnRegister(
-			typeof(TestCtrlrUser),
-			[typeof(CtrlrOpenUser)],
-			[nameof(CtrlrOpenUser.Login)],
-			nameof(TestCtrlrUser)
-		);
-		var R = register.Register;
+	public void RegisterLogin(){
 
-		R("Login_Should_UseRealSvcAndReturn200", async(o)=>{
+
+
+		this.AddTestCase(nameof(TestCtrlrUser) + "Login_Should_UseRealSvcAndReturn200", async(o)=>{
 			var ctrlr = MkCtrlr();
 			var ctx = MkHttpCtx();
 			var reqAdd = MkReqAddUser();

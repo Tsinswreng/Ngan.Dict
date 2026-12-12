@@ -10,18 +10,12 @@ namespace Ngan.Dict.Backend.Test.CsSql.Repo;
 
 public partial class TestRepo{
 	/// 註冊非泛型表與泛型表 overload 的測試用例。
-	public partial void RegisterIncludeEntitysByKeys(ITestNode Node){
-		var Register = Node.MkTestFnRegister(
-			typeof(TestRepo)
-			,[typeof(IRepo<PoWordProp, IdWordProp>)]
-			,[nameof(IRepo<PoWordProp, IdWordProp>.IncludeEntitysByKeys)]
-		);
-		var R = Register.Register;
-		R(
+	public partial void RegisterIncludeEntitysByKeys(){
+		this.AddTestCase(
 			nameof(IncludeEntitysByKeysUntypedTableGroupsKeysFiltersNullAndExcludesDeleted)
 			,IncludeEntitysByKeysUntypedTableGroupsKeysFiltersNullAndExcludesDeleted!
 		);
-		R(
+		this.AddTestCase(
 			nameof(IncludeEntitysByKeysTypedTableIncludesDeletedAndAcceptsEmptyKeys)
 			,IncludeEntitysByKeysTypedTableIncludesDeletedAndAcceptsEmptyKeys!
 		);

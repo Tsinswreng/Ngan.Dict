@@ -8,16 +8,9 @@ using Tsinswreng.CsTempus;
 namespace Ngan.Dict.Core.Test.Sync.IPacker;
 
 public partial class TestIPacker{
-	void RegisterUnpack(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestIPacker),
-			[typeof(IPacker<JnWord>)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(IPacker<JnWord>.Unpack)];
+	void RegisterUnpack(){
 
-		R("Unpack_Should_ParseValidPackedData", async(o)=>{
+		this.AddTestCase("Unpack_Should_ParseValidPackedData", async(o)=>{
 			var info = new ObjPackInfo{
 				PayloadTypeObj = "gzip+jsonl",
 				CreatedAt = UnixMs.Now(),
@@ -39,7 +32,7 @@ public partial class TestIPacker{
 			return NIL;
 		});
 
-		R("Unpack_WhenMetaJsonInvalid_Should_ReturnNotOk", async(o)=>{
+		this.AddTestCase("Unpack_WhenMetaJsonInvalid_Should_ReturnNotOk", async(o)=>{
 			var bad = TextWithStream.MkUtf8("not-json", new MemoryStream([1,2,3,4]));
 			var ans = Packer.Unpack(bad, CT.None);
 			if(ans.Ok){

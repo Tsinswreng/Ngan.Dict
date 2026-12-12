@@ -8,16 +8,9 @@ using Tsinswreng.CsTempus;
 namespace Ngan.Dict.Backend.Test.Domains.StudyPlan;
 
 public partial class TestISvcStudyPlan{
-	void RegisterSyncWeightCalculator(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcStudyPlan),
-			[typeof(ISvcStudyPlan)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcStudyPlan.SyncWeightCalculator)];
+	void RegisterSyncWeightCalculator(){
 
-		R("SyncWeightCalculator_Should_InsertAndUpdate_ById", async(o)=>{
+		this.AddTestCase("SyncWeightCalculator_Should_InsertAndUpdate_ById", async(o)=>{
 			var ctx = MkUserCtx(_ownerA);
 			var token = _token + "_sync_wc_" + Guid.NewGuid().ToString("N");
 			var add = new PoWeightCalculator{

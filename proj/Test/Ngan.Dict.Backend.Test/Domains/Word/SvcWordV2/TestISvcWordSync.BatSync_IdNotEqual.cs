@@ -15,16 +15,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterSyncIdNotEqual(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordSync)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordSync.OrdSync_IdNotEqual)];
+	void RegisterSyncIdNotEqual(){
 
-		R("BatSync_IdNotEqual_Should_KeepSingleBizIdWord_AndSyncAssets", async(o)=>{
+
+
+		this.AddTestCase("BatSync_IdNotEqual_Should_KeepSingleBizIdWord_AndSyncAssets", async(o)=>{
 			if(SvcWordV2 is not ISvcWordSync sync){
 				throw new Exception("ISvcWordV2 implementation should also implement ISvcWordSync");
 			}

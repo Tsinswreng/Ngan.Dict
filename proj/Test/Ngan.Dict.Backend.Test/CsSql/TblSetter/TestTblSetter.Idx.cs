@@ -7,16 +7,9 @@ namespace Ngan.Dict.Backend.Test.CsSql.TblSetter;
 
 public partial class TestTblSetter {
 
-	void RegisterIdx(ITestNode Node) {
-		var register = Node.MkTestFnRegister(
-			typeof(TestTblSetter)
-			,[typeof(ITblSetter<PoKv>)]
-			,[nameof(ITblSetter<PoKv>.FnSetIdx), nameof(ITblSetter<PoKv>.Idx)]
-			,nameof(TestTblSetter)
-		);
-		var R = register.Register;
+	void RegisterIdx() {
 
-		R("FnSetIdx_Default_NullOpt_MultiColSets_ExactSqlList", async(o)=>{
+		this.AddTestCase(nameof(TestTblSetter) + "FnSetIdx_Default_NullOpt_MultiColSets_ExactSqlList", async(o)=>{
 			var s = MkTblSetter();
 			AssertFnSetIdxPointsToDefault(s, "FnSetIdx_Default_NullOpt_MultiColSets_ExactSqlList");
 			var t = s.Tbl;
@@ -41,7 +34,7 @@ ON "Kv" ("KI64")
 			return NIL;
 		});
 
-		R("FnSetIdx_Default_UniqueWhere_ExactSqlList", async(o)=>{
+		this.AddTestCase(nameof(TestTblSetter) + "FnSetIdx_Default_UniqueWhere_ExactSqlList", async(o)=>{
 			var s = MkTblSetter();
 			AssertFnSetIdxPointsToDefault(s, "FnSetIdx_Default_UniqueWhere_ExactSqlList");
 			var t = s.Tbl;
@@ -67,7 +60,7 @@ WHERE ("DelAt" = 0) AND "KType" = 'Str'
 			return NIL;
 		});
 
-		R("FnSetIdx_Default_EmptyColSets_ReturnsEmptyList", async(o)=>{
+		this.AddTestCase(nameof(TestTblSetter) + "FnSetIdx_Default_EmptyColSets_ReturnsEmptyList", async(o)=>{
 			var s = MkTblSetter();
 			AssertFnSetIdxPointsToDefault(s, "FnSetIdx_Default_EmptyColSets_ReturnsEmptyList");
 			var t = s.Tbl;
@@ -77,7 +70,7 @@ WHERE ("DelAt" = 0) AND "KType" = 'Str'
 			return NIL;
 		});
 
-		R("Idx_Default_AppendsExactlyFnSetIdxOutput", async(o)=>{
+		this.AddTestCase(nameof(TestTblSetter) + "Idx_Default_AppendsExactlyFnSetIdxOutput", async(o)=>{
 			var s = MkTblSetter();
 			AssertFnSetIdxPointsToDefault(s, "Idx_Default_AppendsExactlyFnSetIdxOutput");
 			s.Tbl.OuterAdditionalSqls.Clear();
@@ -101,7 +94,7 @@ WHERE ("DelAt" = 0)
 			return NIL;
 		});
 
-		R("Idx_CustomFnSetIdx_AppendsExactList_ItemByItem", async(o)=>{
+		this.AddTestCase(nameof(TestTblSetter) + "Idx_CustomFnSetIdx_AppendsExactList_ItemByItem", async(o)=>{
 			var s = MkTblSetter();
 			s.Tbl.OuterAdditionalSqls.Clear();
 			var expected = new List<str>{

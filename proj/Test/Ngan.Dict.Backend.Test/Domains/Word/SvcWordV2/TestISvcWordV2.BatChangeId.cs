@@ -12,16 +12,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterBatChangeId(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.OrdChangeId)];
+	void RegisterBatChangeId(){
 
-		R("BatChangeId_Should_ChangeRootId_And_MoveAssetForeignKeys", async(o)=>{
+
+
+		this.AddTestCase("BatChangeId_Should_ChangeRootId_And_MoveAssetForeignKeys", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_chgid_" + Guid.NewGuid().ToString("N");
 			var oldId = new IdWord();
@@ -80,7 +75,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("BatChangeId_WhenEmptyInput_Should_NoThrow", async(o)=>{
+		this.AddTestCase("BatChangeId_WhenEmptyInput_Should_NoThrow", async(o)=>{
 			await SvcWordV2.OrdChangeId(MkUserCtx(new IdUser()), AsyE<(IdWord Old, IdWord New)>(), CT.None);
 			return NIL;
 		});

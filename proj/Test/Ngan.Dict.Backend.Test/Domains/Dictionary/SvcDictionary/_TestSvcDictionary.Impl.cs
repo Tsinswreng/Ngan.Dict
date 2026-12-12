@@ -10,14 +10,20 @@ public partial class TestISvcDictionary{
 		var Node = new TestNode{
 			// 每個測例本身已併發執行五次，節點間不再額外併發以免打爆模型端點。
 			Ordered = true,
-			IsParallelRecursive = true,
+			NonParallelizable = true,
 		};
-		return new TestISvcDictionary(SvcDictionary).RegisterTestsInto(Node);
+		// 本測試類有建構子參數（由呼叫端傳入服務），故不走 AddTester 的無參構造，
+		// 由呼叫端自己把節點交給它再 Init。
+		var Tester = new TestISvcDictionary(SvcDictionary){
+			TestNode = Node,
+		};
+		Tester.Init();
+		Tester.Inited = true;
+		return Tester.TestNode;
 	}
 
 	/// 在獨立節點上掛入 Lookup 行為用例。
-	private partial ITestNode RegisterTestsInto(ITestNode Node){
-		RegisterLookup(Node);
-		return Node;
+	public override partial void Init(){
+		RegisterLookup();
 	}
 }

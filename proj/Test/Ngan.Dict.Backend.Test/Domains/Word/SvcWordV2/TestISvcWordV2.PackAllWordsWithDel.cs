@@ -6,16 +6,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterPackAllWordsWithDel(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.PackAllWordWithDel)];
+	void RegisterPackAllWordsWithDel(){
 
-		R("PackAllWordsWithDel_Should_BeReadableByUnpackJnWords", async(o)=>{
+
+
+		this.AddTestCase("PackAllWordsWithDel_Should_BeReadableByUnpackJnWords", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_pack_with_del_" + Guid.NewGuid().ToString("N");
 			var alive = MkSyncInput(owner, token + "_alive", "en", token + "_d1");

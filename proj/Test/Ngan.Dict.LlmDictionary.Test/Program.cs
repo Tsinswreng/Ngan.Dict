@@ -14,7 +14,7 @@ internal static partial class Program{
 
 	/// 啟動專用評估進程。
 	/// 不接收命令列參數，避免配置來源隨呼叫方式漂移。
-	private static partial Task Main();
+	private static partial Task<int> Main();
 
 	/// 從輸出目錄向上定位倉庫根，以解析私有設定的固定位置。
 	private static partial str FindRepositoryRoot(str StartDir);

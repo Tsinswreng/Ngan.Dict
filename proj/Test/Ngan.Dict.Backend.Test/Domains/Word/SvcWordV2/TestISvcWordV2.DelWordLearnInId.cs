@@ -12,13 +12,8 @@ namespace Ngan.Dict.Backend.Test.Domains.Word;
 /// 驗證學習記錄直接刪除接口確實修改數據庫，而非只在調用端移除狀態。
 public partial class TestISvcWordV2{
 	/// 註冊學習記錄直接刪除的落庫測試。
-	void RegisterDelWordLearnInId(ITestNode Node){
-		var Register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[nameof(ISvcWordV2.DelWordLearnInId)]
-		);
-		Register.Register(
+	void RegisterDelWordLearnInId(){
+		this.AddTestCase(
 			nameof(DelWordLearnInIdShouldSoftDeletePersistedLearn),
 			DelWordLearnInIdShouldSoftDeletePersistedLearn!
 		);

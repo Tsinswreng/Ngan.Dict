@@ -16,7 +16,7 @@ using Tsinswreng.CsTreeTest;
 
 namespace Ngan.Dict.Server.Test.Domains.User.Svc;
 
-public partial class TestISvcUser: ITester{
+public partial class TestISvcUser: Tester{
 	readonly ISvcUser _svcUser = GetRSvc<ISvcUser>();
 	readonly DaoUser _daoUser = GetRSvc<DaoUser>();
 	readonly DaoToken _daoToken = GetRSvc<DaoToken>();
@@ -30,18 +30,12 @@ public partial class TestISvcUser: ITester{
 	readonly List<IdRefreshToken> _tokenIds = [];
 	IdClient _clientId = new();
 
-	public ITestNode RegisterTestsInto(ITestNode? node){
-		node ??= new TestNode();
-		node.Ordered = true;
-		var register = node.MkTestFnRegister(
-			typeof(TestISvcUser),
-			[typeof(ISvcUser)],
-			[],
-			nameof(TestISvcUser)
-		);
-		var R = register.Register;
+	public override void Init(){
+		TestNode.Ordered = true;
 
-		R("SvcUser_Setup", async(o)=>{
+
+
+		this.AddTestCase(nameof(TestISvcUser) + "SvcUser_Setup", async(o)=>{
 			_token = "ut_server_svcu_" + Guid.NewGuid().ToString("N");
 			_clientId = new IdClient();
 			_createdUserId = null;
@@ -50,14 +44,13 @@ public partial class TestISvcUser: ITester{
 			return NIL;
 		});
 
-		RegisterAddLoginLogout(node);
+		RegisterAddLoginLogout();
 
-		R("SvcUser_Cleanup", async(o)=>{
+		this.AddTestCase(nameof(TestISvcUser) + "SvcUser_Cleanup", async(o)=>{
 			await CleanupData();
 			return NIL;
 		});
 
-		return node;
 	}
 
 	async Task CleanupData(){

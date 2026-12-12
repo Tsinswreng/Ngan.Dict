@@ -9,16 +9,9 @@ public partial class TestISvcKv{
 	/// 測試 ISvcKv.BatGetByOwnerEtKI64:
 	/// 傳入不可重複消費的一次性 IAsyncEnumerable，驗證能正確返回且不拋重複消費錯誤。
 	/// </summary>
-	public void RegisterBatGetByOwnerEtKI64(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcKv),
-			[typeof(ISvcKv)],
-			[nameof(ISvcKv.OrdGetByOwnerEtKI64)],
-			nameof(TestISvcKv)
-		);
-		var R = register.Register;
+	public void RegisterBatGetByOwnerEtKI64(){
 
-		R("BatGetByOwnerEtKI64_OneShotSource_Should_WorkAndKeepOrder", async(o)=>{
+		this.AddTestCase(nameof(TestISvcKv) + "BatGetByOwnerEtKI64_OneShotSource_Should_WorkAndKeepOrder", async(o)=>{
 			var input = new OneShotAsyE<(IdUser, long)>(
 				(_ownerA, 11),
 				(_ownerA, 999_999), // miss

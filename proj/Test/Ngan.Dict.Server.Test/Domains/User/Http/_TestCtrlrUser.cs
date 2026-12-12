@@ -23,7 +23,7 @@ using Ngan.Dict.Server.Db.User;
 
 namespace Ngan.Dict.Server.Test.Domains.User.Http;
 
-public partial class TestCtrlrUser: ITester{
+public partial class TestCtrlrUser: Tester{
 	readonly ISvcUser _svcUser = GetRSvc<ISvcUser>();
 	readonly ISvcToken _svcToken = GetRSvc<ISvcToken>();
 	readonly DaoUser _daoUser = GetRSvc<DaoUser>();
@@ -38,19 +38,13 @@ public partial class TestCtrlrUser: ITester{
 	IdPassword? _createdPasswordId = null;
 	readonly List<IdRefreshToken> _tokenIds = [];
 
-	public ITestNode RegisterTestsInto(ITestNode? node){
-		node ??= new TestNode();
-		node.Ordered = true;
+	public override void Init(){
+		TestNode.Ordered = true;
 
-		var register = node.MkTestFnRegister(
-			typeof(TestCtrlrUser),
-			[typeof(CtrlrOpenUser)],
-			[],
-			nameof(TestCtrlrUser)
-		);
-		var R = register.Register;
 
-		R("CtrlrUser_Setup", async(o)=>{
+
+
+		this.AddTestCase(nameof(TestCtrlrUser) + "CtrlrUser_Setup", async(o)=>{
 			_token = "ut_server_ctrlr_user_" + Guid.NewGuid().ToString("N");
 			_clientId = new IdClient();
 			_createdUserId = null;
@@ -58,15 +52,14 @@ public partial class TestCtrlrUser: ITester{
 			_tokenIds.Clear();
 			return NIL;
 		});
-		RegisterLogin(node);
-		RegisterAddUser(node);
-		RegisterLogout(node);
-		RegisterRefreshToken(node);
-		R("CtrlrUser_Cleanup", async(o)=>{
+		RegisterLogin();
+		RegisterAddUser();
+		RegisterLogout();
+		RegisterRefreshToken();
+		this.AddTestCase(nameof(TestCtrlrUser) + "CtrlrUser_Cleanup", async(o)=>{
 			await CleanupData();
 			return NIL;
 		});
-		return node;
 	}
 
 	static Task AssertResultNotNull(IResult result){

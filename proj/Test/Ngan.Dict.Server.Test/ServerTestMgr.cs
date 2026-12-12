@@ -6,27 +6,41 @@ using Tsinswreng.CsTreeTest;
 
 namespace Ngan.Dict.Server.Test;
 
-public class ServerTestMgr: DiEtTestMgr{
-	public static ServerTestMgr Inst = new();
-	public override ITestNode RegisterTestsInto(ITestNode? test){
-		test = this.TestNode;
-		test.Ordered = true;
-		test.IsParallelRecursive = false;
-		this.RegisterSubMgr(CoreTestMgr.Inst);
-		this.RegisterSubMgr(LocalTestMgr.Inst);
-		this.RegisterSubMgr(ServerBizTestMgr.Inst);
-		return test;
+// 本進程的總組裝器：收編 Core／Backend 的樹，再掛上 Server 自己的測試。
+public class ServerTestMgr: Tester{
+	// 本進程對外的入口：只產出測試樹。
+	public static ITestNode MkTree(){
+		var Tester = new ServerTestMgr();
+		Tester.TestNode = new TestNode{ UniqName = "Server" };
+		Tester.Init();
+		Tester.Inited = true;
+		return Tester.TestNode;
+	}
+
+	public override void Init(){
+		// 共用同一個資料庫，整棵子樹不並行。
+		TestNode.Ordered = true;
+		TestNode.NonParallelizable = true;
+		this.AddTester<CoreTestMgr>();
+		this.AddTester<LocalTestMgr>();
+		this.AddTester<ServerBizTestMgr>();
 	}
 }
 
-public class ServerBizTestMgr: DiEtTestMgr{
-	public static ServerBizTestMgr Inst = new();
-	public override ITestNode RegisterTestsInto(ITestNode? test){
-		test = this.TestNode;
-		test.Ordered = true;
-		test.IsParallelRecursive = false;
-		this.RegisterTester<TestISvcUser>();
-		this.RegisterTester<TestCtrlrUser>();
-		return test;
+// 只含 Server 業務與 HTTP 端點測試的組裝器。
+public class ServerBizTestMgr: Tester{
+	public static ITestNode MkTree(){
+		var Tester = new ServerBizTestMgr();
+		Tester.TestNode = new TestNode{ UniqName = "ServerBiz" };
+		Tester.Init();
+		Tester.Inited = true;
+		return Tester.TestNode;
+	}
+
+	public override void Init(){
+		TestNode.Ordered = true;
+		TestNode.NonParallelizable = true;
+		this.AddTester<TestISvcUser>();
+		this.AddTester<TestCtrlrUser>();
 	}
 }

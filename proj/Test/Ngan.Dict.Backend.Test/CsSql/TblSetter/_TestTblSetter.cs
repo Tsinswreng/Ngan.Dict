@@ -4,16 +4,14 @@ using Tsinswreng.CsTreeTest;
 
 namespace Ngan.Dict.Backend.Test.CsSql.TblSetter;
 
-public partial class TestTblSetter : ITester {
+public partial class TestTblSetter : Tester {
 	readonly ITblMgr TblMgr = GetRSvc<ITblMgr>();
 
-	public ITestNode RegisterTestsInto(ITestNode? Test) {
-		Test ??= new TestNode();
-		Test.Ordered = true;
+	public override void Init() {
+		TestNode.Ordered = true;
 
-		RegisterIdx(Test);
-		RegisterIdxExpr(Test);
-		return Test;
+		RegisterIdx();
+		RegisterIdxExpr();
 	}
 
 	ITblSetter<PoKv> MkTblSetter() {

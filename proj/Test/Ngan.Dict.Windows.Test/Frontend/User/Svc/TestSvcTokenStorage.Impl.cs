@@ -9,27 +9,18 @@ using Tsinswreng.CsTreeTest;
 /// 前端本地 token storage 的回歸測試：
 /// 先寫入一筆 refresh token，再模擬 logout 寫回空值，驗證不會因同鍵重複寫入而拋唯一鍵例外。
 /// 此測試依賴本地前端 DI，應放在客戶端專用測試程序集而非公共後端測試程序集。
-public partial class TestSvcTokenStorage: ITester{
+public partial class TestSvcTokenStorage: Tester{
 	
 
 	/// 註冊 token storage 相關回歸測試。
 	/// <param name="Node">當前測試節點。</param>
 	/// <returns>已註冊子測試的節點。</returns>
-	public partial ITestNode RegisterTestsInto(ITestNode? Node){
-		Node ??= new TestNode();
-		Node.Ordered = true;
+	public override partial void Init(){
+		TestNode.Ordered = true;
 
-		var register = Node.MkTestFnRegister(
-			typeof(TestSvcTokenStorage)
-			,[typeof(ISvcTokenStorage)]
-			,[]
-			,nameof(TestSvcTokenStorage)
-		);
-		var R = register.Register;
 
-		R(nameof(SetRefreshToken_Twice_Should_OverwriteExistingClientKv), SetRefreshToken_Twice_Should_OverwriteExistingClientKv!);
+		this.AddTestCase(nameof(TestSvcTokenStorage) + nameof(SetRefreshToken_Twice_Should_OverwriteExistingClientKv), SetRefreshToken_Twice_Should_OverwriteExistingClientKv!);
 
-		return Node;
 	}
 	
 	public partial async Task<nil> SetRefreshToken_Twice_Should_OverwriteExistingClientKv(obj? o){

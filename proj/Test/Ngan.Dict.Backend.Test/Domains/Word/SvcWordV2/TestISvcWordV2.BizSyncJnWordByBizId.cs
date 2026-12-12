@@ -11,16 +11,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterBizSyncJnWordByBizId(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.OrdSyncJnWordByBizId)];
+	void RegisterBizSyncJnWordByBizId(){
 
-		R("BizSyncJnWordByBizId_WhenLocalNotExist_Should_InsertAndReturnAuditDto", async(o)=>{
+
+
+		this.AddTestCase("BizSyncJnWordByBizId_WhenLocalNotExist_Should_InsertAndReturnAuditDto", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_bizsync_add_" + Guid.NewGuid().ToString("N");
 			var remote = MkSyncInput(owner, token + "_h1", "en", token + "_d1");
@@ -43,7 +38,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("BizSyncJnWordByBizId_ReSyncSameData_Should_NotDuplicateRows", async(o)=>{
+		this.AddTestCase("BizSyncJnWordByBizId_ReSyncSameData_Should_NotDuplicateRows", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_bizsync_resync_" + Guid.NewGuid().ToString("N");
 			var remote = MkSyncInput(owner, token + "_h1", "en", token + "_d1");
@@ -66,7 +61,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("BizSyncJnWordByBizId_Should_KeepOwnerIsolation", async(o)=>{
+		this.AddTestCase("BizSyncJnWordByBizId_Should_KeepOwnerIsolation", async(o)=>{
 			var ownerA = new IdUser();
 			var ownerB = new IdUser();
 			var token = "ut_wv2_bizsync_owner_" + Guid.NewGuid().ToString("N");
@@ -131,16 +126,11 @@ public partial class TestISvcWordV2{
 
 	/// OrdSyncJnWordByBizId IList 批核心(新範式)用例:場景與斷言照搬流式版,
 	/// 僅把被測入口換成 IList 版重載(批核心必在事務內,單獨調用亦安全)。註冊入口見 _TestISvcWordV2.cs。
-	void RegisterBizSyncJnWordByBizId_ImList(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.OrdSyncJnWordByBizId)];
+	void RegisterBizSyncJnWordByBizId_ImList(){
 
-		R("BizSyncJnWordByBizId_IList_WhenLocalNotExist_Should_InsertAndReturnAuditDto", async(o)=>{
+
+
+		this.AddTestCase("BizSyncJnWordByBizId_IList_WhenLocalNotExist_Should_InsertAndReturnAuditDto", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_bizsync_imadd_" + Guid.NewGuid().ToString("N");
 			var remote = MkSyncInput(owner, token + "_h1", "en", token + "_d1");
@@ -163,7 +153,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("BizSyncJnWordByBizId_IList_ReSyncSameData_Should_NotDuplicateRows", async(o)=>{
+		this.AddTestCase("BizSyncJnWordByBizId_IList_ReSyncSameData_Should_NotDuplicateRows", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_bizsync_imresync_" + Guid.NewGuid().ToString("N");
 			var remote = MkSyncInput(owner, token + "_h1", "en", token + "_d1");
@@ -186,7 +176,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("BizSyncJnWordByBizId_IList_Should_KeepOwnerIsolation", async(o)=>{
+		this.AddTestCase("BizSyncJnWordByBizId_IList_Should_KeepOwnerIsolation", async(o)=>{
 			var ownerA = new IdUser();
 			var ownerB = new IdUser();
 			var token = "ut_wv2_bizsync_imowner_" + Guid.NewGuid().ToString("N");

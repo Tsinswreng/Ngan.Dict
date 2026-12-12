@@ -11,11 +11,12 @@ using Tsinswreng.CsTreeTest;
 
 namespace Ngan.Dict.Server.Test;
 
+// 進程入口：三步固定——裝配依賴、建樹、跑樹。
 internal class Program{
 	public static IServiceCollection SvcColct = new ServiceCollection();
 	public static IServiceProvider SvcProvdr => Ngan.Dict.Core.Di.SvcProvider;
 
-	public static async Task Main(string[] args){
+	public static async Task<int> Main(string[] args){
 		AppLog.UseConsoleLogger(nameof(Ngan.Dict.Server.Test), LogLevel.Information);
 		BaseDirMgr.Inst._BaseDir = Directory.GetCurrentDirectory();
 
@@ -28,24 +29,13 @@ internal class Program{
 			.SetupServer()
 			.SetupCommonBackend()
 		;
-
-		var mgr = ServerTestMgr.Inst;
-		_ = mgr.InitSvc(SvcColct, sc => {
-			var sp = sc.BuildServiceProvider();
-			Ngan.Dict.Core.Di.SvcProvider = sp;
-			return sp;
-		});
+		// 測試類在欄位初始化時就向全局依賴來源取被測對象，故容器必須先就緒。
+		Ngan.Dict.Core.Di.SvcProvider = SvcColct.BuildServiceProvider();
 
 		await ServerTestBootstrap.EnsureServerDbReady(SvcProvdr, default);
 
-		ITestExecutor executor = new TreeTestExecutor();
-		await executor.RunEtPrint(
-			mgr.TestNode
-			// ,Opt: new OptTestExecutor{
-			// 	IsParallel = false,
-			// 	MaxDegreeOfParallelism = 1,
-			// }
-		);
-		throw new Exception("Test AOT Exeption Output");
+		var Tree = ServerTestMgr.MkTree();
+		var Summary = await new TreeTestExecutor().RunEtPrint(Tree);
+		return Summary.Failed > 0 ? 1 : 0;
 	}
 }

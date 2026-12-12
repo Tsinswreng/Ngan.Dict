@@ -11,16 +11,9 @@ public partial class TestRepo{
 	readonly List<IdKv> _slctManyIds = new();
 	IdKv? _slctManySoftDeletedId = null;
 
-	void RegisterSlctManyInIdsWithDel(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestRepo)
-			,[typeof(IRepo<PoKv, IdKv>)]
-			,[]
-		);
-		var R = register.Register;
+	void RegisterSlctManyInIdsWithDel(){
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdAdd)];
-		R("SlctManyInIds_Insert_Multi", async(o)=>{
+		this.AddTestCase("SlctManyInIds_Insert_Multi", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var ents = new List<PoKv>();
 				for(var i = 0; i < 3; i++){
@@ -46,8 +39,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.SoftDelInId)];
-		R("SlctManyInIds_SoftDelete_One", async(o)=>{
+		this.AddTestCase("SlctManyInIds_SoftDelete_One", async(o)=>{
 			if(_slctManySoftDeletedId is null){
 				throw new Exception("SlctManyInIds_Insert_Multi not executed");
 			}
@@ -60,8 +52,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.GetInId)];
-		R("SlctManyInIds_NonWithDel_Exclude_SoftDeleted", async(o)=>{
+		this.AddTestCase("SlctManyInIds_NonWithDel_Exclude_SoftDeleted", async(o)=>{
 			if(_slctManyIds.Count == 0 || _slctManySoftDeletedId is null){
 				throw new Exception("SlctManyInIds_Insert_Multi not executed");
 			}
@@ -83,8 +74,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.GetInIdWithDel)];
-		R("SlctManyInIds_WithDel_Include_SoftDeleted", async(o)=>{
+		this.AddTestCase("SlctManyInIds_WithDel_Include_SoftDeleted", async(o)=>{
 			if(_slctManyIds.Count == 0 || _slctManySoftDeletedId is null){
 				throw new Exception("SlctManyInIds_Insert_Multi not executed");
 			}
@@ -111,8 +101,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.GetInIdWithDel)];
-		R("SlctManyInIdsWithDel_EmptyIds_ReturnsEmpty", async(o)=>{
+		this.AddTestCase("SlctManyInIdsWithDel_EmptyIds_ReturnsEmpty", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var Result = Repo.GetInIdWithDel(Ctx, AsyE<IdKv>(), CT.None);
 				var List = new List<PoKv?>();
@@ -124,8 +113,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.GetInIdWithDel)];
-		R("SlctManyInIdsWithDel_NonExistIds_ReturnsEmpty", async(o)=>{
+		this.AddTestCase("SlctManyInIdsWithDel_NonExistIds_ReturnsEmpty", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var Result = Repo.GetInIdWithDel(Ctx, AsyE(new IdKv(), new IdKv()), CT.None);
 				var List = new List<PoKv?>();
@@ -137,8 +125,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdHardDelById)];
-		R("SlctManyInIds_Cleanup_HardDelete", async(o)=>{
+		this.AddTestCase("SlctManyInIds_Cleanup_HardDelete", async(o)=>{
 			if(_slctManyIds.Count == 0){
 				return NIL;
 			}

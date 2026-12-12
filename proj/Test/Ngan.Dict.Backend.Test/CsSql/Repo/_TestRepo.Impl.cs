@@ -11,21 +11,19 @@ namespace Ngan.Dict.Backend.Test.CsSql.Repo;
 
 public partial class TestRepo{
 	/// 組裝 IRepo 各 API 的測試節點；資料庫用例保持順序執行，避免共享庫互相干擾。
-	public partial ITestNode RegisterTestsInto(ITestNode? Test){
-		Test ??= new TestNode();
-		Test.Ordered = true;
+	public override partial void Init(){
+		TestNode.Ordered = true;
 
-		RegisterSlctManyInIdsWithDel(Test);
-		RegisterBatSlctById(Test);
-		RegisterBatInsert(Test);
-		RegisterBatUpd(Test);
-		RegisterBatExistsAndUpsert(Test);
-		RegisterDelInId(Test);
-		RegisterOrdSoftDelById(Test);
-		RegisterGetAll(Test);
-		RegisterAgg(Test);
-		RegisterIncludeEntitysByKeys(Test);
-		return Test;
+		RegisterSlctManyInIdsWithDel();
+		RegisterBatSlctById();
+		RegisterBatInsert();
+		RegisterBatUpd();
+		RegisterBatExistsAndUpsert();
+		RegisterDelInId();
+		RegisterOrdSoftDelById();
+		RegisterGetAll();
+		RegisterAgg();
+		RegisterIncludeEntitysByKeys();
 	}
 
 	/// 將少量固定測試資料轉成異步序列，對齊 IRepo 的批次 API。

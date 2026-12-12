@@ -10,7 +10,7 @@ using Tsinswreng.CsTempus;
 
 namespace Ngan.Dict.Core.Test.DictSerializer;
 
-public partial class TestIDictSerializer: ITester{
+public partial class TestIDictSerializer: Tester{
 
 	private static Dictionary<str, obj?> MkWordDict(
 		str? Id = null
@@ -60,16 +60,9 @@ public partial class TestIDictSerializer: ITester{
 		};
 	}
 	
-	public ITestNode RegisterDeserialize(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestIDictSerializer)
-			,[typeof(TestIDictSerializer)]
-			,[nameof(Deserialize)]
-			,nameof(TestIDictSerializer) + "."
-		);
-		var R = register.Register;
+	public void RegisterDeserialize(){
 
-		R("Deserialize_Should_ReturnNull_When_SourceIsNull", async(o)=>{
+		this.AddTestCase(nameof(TestIDictSerializer) + "." + "Deserialize_Should_ReturnNull_When_SourceIsNull", async(o)=>{
 			var got = de(null, typeof(JnWord));
 			if(got is not null){
 				throw new Exception("Deserialize(null, targetType) should return null.");
@@ -77,7 +70,7 @@ public partial class TestIDictSerializer: ITester{
 			return NIL;
 		});
 
-		R("Deserialize_Should_Map_Dict_To_JnWord_WithNestedLists", async(o)=>{
+		this.AddTestCase(nameof(TestIDictSerializer) + "." + "Deserialize_Should_Map_Dict_To_JnWord_WithNestedLists", async(o)=>{
 			var id = new IdWord();
 			var idSerialized = id.ToString();
 			var owner = new IdUser().ToString();
@@ -131,7 +124,7 @@ public partial class TestIDictSerializer: ITester{
 			return NIL;
 		});
 
-		R("Deserialize_Should_Parse_IdWord_From_ToStringSerializedValue", async(o)=>{
+		this.AddTestCase(nameof(TestIDictSerializer) + "." + "Deserialize_Should_Parse_IdWord_From_ToStringSerializedValue", async(o)=>{
 			var expectedId = new IdWord();
 			var serializedId = expectedId.ToString(); // IdWord 序列化後應該是 ToString() 的字符串
 
@@ -158,7 +151,7 @@ public partial class TestIDictSerializer: ITester{
 			return NIL;
 		});
 
-		R("Deserialize_Should_Parse_Enums_From_IntValue", async(o)=>{
+		this.AddTestCase(nameof(TestIDictSerializer) + "." + "Deserialize_Should_Parse_Enums_From_IntValue", async(o)=>{
 			var idSerialized = new IdWord().ToString();
 			var src = new Dictionary<str, obj?>{
 				[nameof(JnWord.Word)] = MkWordDict(idSerialized, "gamma", "fr"),
@@ -183,7 +176,7 @@ public partial class TestIDictSerializer: ITester{
 			return NIL;
 		});
 
-		R("Deserialize_Should_Ignore_UnknownKeys", async(o)=>{
+		this.AddTestCase(nameof(TestIDictSerializer) + "." + "Deserialize_Should_Ignore_UnknownKeys", async(o)=>{
 			var idSerialized = new IdWord().ToString();
 			var wordDict = MkWordDict(idSerialized, "delta", "de");
 			wordDict["NoSuchWordProp"] = 12345;
@@ -205,7 +198,7 @@ public partial class TestIDictSerializer: ITester{
 			return NIL;
 		});
 
-		R("Deserialize_Should_ReturnSameInstance_When_SourceAlreadyAssignable", async(o)=>{
+		this.AddTestCase(nameof(TestIDictSerializer) + "." + "Deserialize_Should_ReturnSameInstance_When_SourceAlreadyAssignable", async(o)=>{
 			var src = new JnWord();
 			src.Word.Head = "self";
 			src.Word.Lang = "en";
@@ -217,7 +210,7 @@ public partial class TestIDictSerializer: ITester{
 			return NIL;
 		});
 
-		R("Deserialize_Should_Throw_When_SourceTypeIsUnsupported", async(o)=>{
+		this.AddTestCase(nameof(TestIDictSerializer) + "." + "Deserialize_Should_Throw_When_SourceTypeIsUnsupported", async(o)=>{
 			var unsupported = 123;
 			var thrown = false;
 			try{
@@ -231,7 +224,5 @@ public partial class TestIDictSerializer: ITester{
 			}
 			return NIL;
 		});
-		
-		return Node;
 	}
 }

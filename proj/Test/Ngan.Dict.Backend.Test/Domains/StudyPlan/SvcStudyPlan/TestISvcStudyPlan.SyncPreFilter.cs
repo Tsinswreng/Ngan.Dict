@@ -8,16 +8,9 @@ using Tsinswreng.CsTempus;
 namespace Ngan.Dict.Backend.Test.Domains.StudyPlan;
 
 public partial class TestISvcStudyPlan{
-	void RegisterSyncPreFilter(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcStudyPlan),
-			[typeof(ISvcStudyPlan)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcStudyPlan.SyncPreFilter)];
+	void RegisterSyncPreFilter(){
 
-		R("SyncPreFilter_Should_InsertAndUpdate_ById", async(o)=>{
+		this.AddTestCase("SyncPreFilter_Should_InsertAndUpdate_ById", async(o)=>{
 			var ctx = MkUserCtx(_ownerA);
 			var token = _token + "_sync_pf_" + Guid.NewGuid().ToString("N");
 			var add = new PoPreFilter{

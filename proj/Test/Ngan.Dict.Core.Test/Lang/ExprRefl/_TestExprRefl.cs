@@ -80,7 +80,7 @@ public class Refl
 	}
 }
 
-public partial class TestExprRefl: ITester{
+public partial class TestExprRefl: Tester{
 	
 	class MyCls{
 		public int MyInt{get;set;}
@@ -98,18 +98,10 @@ public partial class TestExprRefl: ITester{
 	")]
 	public Func<obj?, Type, obj?> Deserialize = null!;
 	Func<obj?, Type, obj?> de=>Deserialize;
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node??=new TestNode();
+	public override void Init(){
 		
-		var register = Node.MkTestFnRegister(
-			typeof(TestExprRefl),
-			[],
-			[],
-			nameof(TestExprRefl)
-		);
-		var R = register.Register;
 		var T = Assert.IsTrue;
-		R("PropInfo_Exception", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "PropInfo_Exception", async(o)=>{
 			var ex = new Exception("test");
 			var msg = Refl.Get(ex, x=>x.Message);
 			T(msg is str s && s == ex.Message);
@@ -117,7 +109,7 @@ public partial class TestExprRefl: ITester{
 			T(ex.HelpLink == "help");
 			return NIL;
 		});
-		R("CustomDefinedClass", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "CustomDefinedClass", async(o)=>{
 			var c = new MyCls();
 			Refl.Set(c, x=>x.MyInt, 123);
 			T(Refl.Get(c, x=>x.MyInt) is int i && i == 123);
@@ -125,14 +117,14 @@ public partial class TestExprRefl: ITester{
 			T(c.MyStr == "abc");
 			return NIL;
 		});
-		R("GetInfo_PropertyInfo", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "GetInfo_PropertyInfo", async(o)=>{
 			var info = Refl.GetInfo<MyCls>(x => x.MyStr);
 			T(info is PropertyInfo);
 			var propInfo = (PropertyInfo)info;
 			T(propInfo.Name == nameof(MyCls.MyStr));
 			return NIL;
 		});
-		R("GetInfo_PropertyMetadata", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "GetInfo_PropertyMetadata", async(o)=>{
 			var info = Refl.GetInfo<MyCls>(x => x.MyStr);
 			T(info is PropertyInfo);
 			var propInfo = (PropertyInfo)info;
@@ -141,7 +133,7 @@ public partial class TestExprRefl: ITester{
 			T(propInfo.CanRead && propInfo.CanWrite);
 			return NIL;
 		});
-		R("GetInfo_PropertyValue", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "GetInfo_PropertyValue", async(o)=>{
 			var c = new MyCls(){MyStr = "from-info"};
 			var info = Refl.GetInfo<MyCls>(x => x.MyStr);
 			T(info is PropertyInfo);
@@ -150,7 +142,7 @@ public partial class TestExprRefl: ITester{
 			T(value is str s && s == "from-info");
 			return NIL;
 		});
-		R("GetInfo_PropertyAccessor", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "GetInfo_PropertyAccessor", async(o)=>{
 			var info = Refl.GetInfo<MyCls>(x => x.MyStr);
 			T(info is PropertyInfo);
 			var propInfo = (PropertyInfo)info;
@@ -159,7 +151,7 @@ public partial class TestExprRefl: ITester{
 			T(propInfo.SetMethod!.Name == "set_MyStr");
 			return NIL;
 		});
-		R("GetInfo_SetPropertyValue", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "GetInfo_SetPropertyValue", async(o)=>{
 			var c = new MyCls();
 			var info = Refl.GetInfo<MyCls>(x => x.MyStr);
 			T(info is PropertyInfo);
@@ -168,7 +160,7 @@ public partial class TestExprRefl: ITester{
 			T(c.MyStr == "set-by-info");
 			return NIL;
 		});
-		R("GetInfo_CustomAttr", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "GetInfo_CustomAttr", async(o)=>{
 			var info = Refl.GetInfo<MyCls>(x => x.MyStr);
 			T(info is PropertyInfo);
 			var propInfo = (PropertyInfo)info;
@@ -178,7 +170,7 @@ public partial class TestExprRefl: ITester{
 			T(attr.Type == typeof(TestExprRefl));
 			return NIL;
 		});
-		R("GetInfo_StandardAttr", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "GetInfo_StandardAttr", async(o)=>{
 			var info = Refl.GetInfo<MyCls>(x => x.LegacyNum);
 			T(info is PropertyInfo);
 			var propInfo = (PropertyInfo)info;
@@ -188,7 +180,7 @@ public partial class TestExprRefl: ITester{
 			T(attr!.Message == "for-reflection-test");
 			return NIL;
 		});
-		R("GetInfo_FieldInfo", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "GetInfo_FieldInfo", async(o)=>{
 			var info = Refl.GetInfo<MyCls>(x => x.MyField);
 			T(info is FieldInfo);
 			var fieldInfo = (FieldInfo)info;
@@ -196,7 +188,7 @@ public partial class TestExprRefl: ITester{
 			T(fieldInfo.FieldType == typeof(int));
 			return NIL;
 		});
-		R("GetInfo_FieldValue", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "GetInfo_FieldValue", async(o)=>{
 			var c = new MyCls(){MyField = 7};
 			var info = Refl.GetInfo<MyCls>(x => x.MyField);
 			T(info is FieldInfo);
@@ -207,7 +199,7 @@ public partial class TestExprRefl: ITester{
 			T(c.MyField == 9);
 			return NIL;
 		});
-		R("GetInfo_FieldCustomAttrs", async(o)=>{
+		this.AddTestCase(nameof(TestExprRefl) + "GetInfo_FieldCustomAttrs", async(o)=>{
 			var info = Refl.GetInfo<MyCls>(x => x.MyField);
 			T(info is FieldInfo);
 			var fieldInfo = (FieldInfo)info;
@@ -236,6 +228,5 @@ fn(a, a.EnumSeason, x=>x.Spring) -> a.EnumSeason = ESeason.Spring
 fn(a, a.EnumWeek, x=>x.Monday) -> a.EnumWeek = EWeek.Monday
  */
 
-		return Node;
 	}
 }

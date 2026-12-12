@@ -9,13 +9,8 @@ namespace Ngan.Dict.Backend.Test.CsSql.Repo;
 
 public partial class TestRepo{
 	/// 註冊有序軟刪 API 的測試用例。
-	public partial void RegisterOrdSoftDelById(ITestNode Node){
-		var Register = Node.MkTestFnRegister(
-			typeof(TestRepo)
-			,[typeof(IRepo<PoKv, IdKv>)]
-			,[nameof(IRepo<PoKv, IdKv>.OrdSoftDelById)]
-		);
-		Register.Register(
+	public partial void RegisterOrdSoftDelById(){
+		this.AddTestCase(
 			nameof(OrdSoftDelByIdMarksExistingRowsAndAcceptsMissingOrEmptyIds)
 			,OrdSoftDelByIdMarksExistingRowsAndAcceptsMissingOrEmptyIds!
 		);

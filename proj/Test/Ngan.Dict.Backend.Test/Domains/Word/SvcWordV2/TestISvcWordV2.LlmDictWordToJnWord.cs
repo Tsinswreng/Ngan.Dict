@@ -11,16 +11,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterLlmDictWordToJnWord(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2)
-			,[typeof(ISvcWordV2)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.LlmDictWordToJnWord)];
+	void RegisterLlmDictWordToJnWord(){
 
-		R("LlmDictWordToJnWord_WhenMapped_Should_MapLangAndBuildProps", async(o)=>{
+
+
+		this.AddTestCase("LlmDictWordToJnWord_WhenMapped_Should_MapLangAndBuildProps", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_llm_map_" + Guid.NewGuid().ToString("N");
 			var map = new PoNormLangToUserLang{
@@ -77,7 +72,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("LlmDictWordToJnWord_WhenNotMapped_Should_ThrowNormLangToUserLangIsNotMapped", async(o)=>{
+		this.AddTestCase("LlmDictWordToJnWord_WhenNotMapped_Should_ThrowNormLangToUserLangIsNotMapped", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_llm_unmap_" + Guid.NewGuid().ToString("N");
 			var req = new ReqLlmDict{

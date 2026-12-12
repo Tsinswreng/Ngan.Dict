@@ -12,7 +12,7 @@ public partial class TestISvcDictionary{
 	///
 	/// 所有用例都通過同一個 Lookup 入口，確保請求組裝、模型呼叫及 YamlMd 解析一起受測。
 	/// 本節點不由 LocalTestMgr 註冊，需由呼叫端單獨建立並執行。
-	private partial void RegisterLookup(ITestNode Node);
+	private partial void RegisterLookup();
 
 	/// 驗證 fr -> zh 的 sang 不會被誤解為英語 sang 的詞義。
 	///

@@ -16,16 +16,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterGetWordsToLearn(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2)
-			,[typeof(ISvcWordV2)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.GetWordsToLearn)];
+	void RegisterGetWordsToLearn(){
 
-		R("GetWordsToLearn_Should_ReturnOnlyOwnerWords_And_OverloadConsistent", async(o)=>{
+
+
+		this.AddTestCase("GetWordsToLearn_Should_ReturnOnlyOwnerWords_And_OverloadConsistent", async(o)=>{
 			var ownerA = new IdUser();
 			var ownerB = new IdUser();
 			var token = "ut_wv2_get_" + Guid.NewGuid().ToString("N");
@@ -65,7 +60,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("GetWordsToLearn_WhenUserHasNoWords_Should_Return_EmptyAsyE", async(o)=>{
+		this.AddTestCase("GetWordsToLearn_WhenUserHasNoWords_Should_Return_EmptyAsyE", async(o)=>{
 			var owner = new IdUser();
 			var got1 = await ToList(SvcWordV2.GetWordsToLearn(MkUserCtx(owner), CT.None));
 			var got2 = await ToList(SvcWordV2.GetWordsToLearn(MkUserCtx(owner), (PreFilter?)null, CT.None));
@@ -75,7 +70,7 @@ public partial class TestISvcWordV2{
 			return NIL;
 		});
 
-		R("GetWordsToLearn_Should_ExcludeSoftDeletedWords", async(o)=>{
+		this.AddTestCase("GetWordsToLearn_Should_ExcludeSoftDeletedWords", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_soft_ex_" + Guid.NewGuid().ToString("N");
 			var keep = new PoWord{Id = new IdWord(), Owner = owner, Head = token + "_keep", Lang = "en"};
@@ -100,7 +95,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("GetWordsToLearn_WithExplicitCorePreFilter_Should_FilterByLang", async(o)=>{
+		this.AddTestCase("GetWordsToLearn_WithExplicitCorePreFilter_Should_FilterByLang", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_pf_core_" + Guid.NewGuid().ToString("N");
 			var words = new[]{
@@ -142,7 +137,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("GetWordsToLearn_Should_UseCurStudyPlanPreFilter_WhenNoPrefilterArgument", async(o)=>{
+		this.AddTestCase("GetWordsToLearn_Should_UseCurStudyPlanPreFilter_WhenNoPrefilterArgument", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_cur_sp_pf_" + Guid.NewGuid().ToString("N");
 			var words = new[]{

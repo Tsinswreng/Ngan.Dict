@@ -8,16 +8,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcNormLang{
-	void RegisterInitBuiltinNormLang(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcNormLang),
-			[typeof(ISvcNormLang)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcNormLang.InitBuiltinNormLang)];
+	void RegisterInitBuiltinNormLang(){
 
-		R("InitBuiltinNormLang_Should_InsertBuiltinRows_AndSkipOnSecondRun", async(o)=>{
+		this.AddTestCase("InitBuiltinNormLang_Should_InsertBuiltinRows_AndSkipOnSecondRun", async(o)=>{
 			await SvcNormLang.InitBuiltinNormLang(MkUserCtx(_ownerInit), CT.None);
 			await SvcNormLang.InitBuiltinNormLang(MkUserCtx(_ownerInit), CT.None);
 

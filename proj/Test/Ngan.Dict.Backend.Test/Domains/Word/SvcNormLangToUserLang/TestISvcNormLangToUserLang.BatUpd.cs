@@ -9,16 +9,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcNormLangToUserLang{
-	void RegisterBatUpdNormLangToUserLang(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcNormLangToUserLang),
-			[typeof(ISvcNormLangToUserLang)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcNormLangToUserLang.BatUpdNormLangToUserLang)];
+	void RegisterBatUpdNormLangToUserLang(){
 
-		R("BatUpdNormLangToUserLang_Should_UpdateOwnedRow_AndTouchBizUpdatedAt", async(o)=>{
+		this.AddTestCase("BatUpdNormLangToUserLang_Should_UpdateOwnedRow_AndTouchBizUpdatedAt", async(o)=>{
 			var row = new PoNormLangToUserLang{
 				Id = new IdNormLangToUserLang(),
 				Owner = _ownerA,
@@ -64,7 +57,7 @@ public partial class TestISvcNormLangToUserLang{
 			return NIL;
 		});
 
-		R("BatUpdNormLangToUserLang_Should_ThrowPermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
+		this.AddTestCase("BatUpdNormLangToUserLang_Should_ThrowPermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
 			var mine = new PoNormLangToUserLang{
 				Id = new IdNormLangToUserLang(),
 				Owner = _ownerA,
@@ -126,7 +119,7 @@ public partial class TestISvcNormLangToUserLang{
 			return NIL;
 		});
 
-		R("BatUpdNormLangToUserLang_Should_ThrowDataIllegalOrConflict_OnUniqConflict", async(o)=>{
+		this.AddTestCase("BatUpdNormLangToUserLang_Should_ThrowDataIllegalOrConflict_OnUniqConflict", async(o)=>{
 			var norm1 = _token + "_upd_conflict_1";
 			var norm2 = _token + "_upd_conflict_2";
 			var row1 = new PoNormLangToUserLang{

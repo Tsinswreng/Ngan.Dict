@@ -13,16 +13,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterSoftDelJnWordInId(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2)
-			,[typeof(ISvcWordV2)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.SoftDelJnWordInId)];
+	void RegisterSoftDelJnWordInId(){
 
-		R("SoftDelJnWordInId_Should_SoftDelete_Word_And_Assets", async(o)=>{
+
+
+		this.AddTestCase("SoftDelJnWordInId_Should_SoftDelete_Word_And_Assets", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_soft_" + Guid.NewGuid().ToString("N");
 			var word = new PoWord{Id = new IdWord(), Owner = owner, Head = token + "_w", Lang = "en"};
@@ -68,13 +63,13 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("SoftDelJnWordInId_WhenInputEmpty_Should_NoThrow", async(o)=>{
+		this.AddTestCase("SoftDelJnWordInId_WhenInputEmpty_Should_NoThrow", async(o)=>{
 			var owner = new IdUser();
 			await SvcWordV2.SoftDelJnWordInId(MkUserCtx(owner), AsyE<IdWord>(), CT.None);
 			return NIL;
 		});
 
-		R("SoftDelJnWordInId_DuplicatedIds_Should_BeIdempotent", async(o)=>{
+		this.AddTestCase("SoftDelJnWordInId_DuplicatedIds_Should_BeIdempotent", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_soft_dup_" + Guid.NewGuid().ToString("N");
 			var word = new PoWord{Id = new IdWord(), Owner = owner, Head = token + "_w", Lang = "en"};

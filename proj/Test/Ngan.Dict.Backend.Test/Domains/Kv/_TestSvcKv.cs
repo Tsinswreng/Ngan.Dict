@@ -15,7 +15,7 @@ namespace Ngan.Dict.Backend.Test.Domains.Kv;
 /// 2) 統一清理測試數據
 /// 3) 組裝各被測函數的子測試
 /// </summary>
-public partial class TestISvcKv: ITester{
+public partial class TestISvcKv: Tester{
 	readonly ISvcKv SvcKv = GetRSvc<ISvcKv>();
 	readonly IRepo<PoKv, IdKv> RepoKv = GetRSvc<IRepo<PoKv, IdKv>>();
 
@@ -39,33 +39,24 @@ public partial class TestISvcKv: ITester{
 	/// 註冊測試:
 	/// setup -> 各函數用例 -> cleanup
 	/// </summary>
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node ??= new TestNode();
-		Node.Ordered = true;
+	public override void Init(){
+		TestNode.Ordered = true;
 
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcKv)
-			,[typeof(ISvcKv), typeof(IRepo<PoKv, IdKv>)]
-			,[]
-			,nameof(TestISvcKv)
-		);
-		var R = register.Register;
 
-		R("SvcKv_Setup_InsertSeedData", async(o)=>{
+		this.AddTestCase(nameof(TestISvcKv) + "SvcKv_Setup_InsertSeedData", async(o)=>{
 			await InsertSeedData();
 			return NIL;
 		});
 
-		RegisterBatGetByOwnerEtKI64(Node);
-		RegisterBatGetByOwnerEtKStr(Node);
-		RegisterBatGetByOwnerEtIList(Node);
+		RegisterBatGetByOwnerEtKI64();
+		RegisterBatGetByOwnerEtKStr();
+		RegisterBatGetByOwnerEtIList();
 
-		R("SvcKv_Cleanup_AllInsertedData", async(o)=>{
+		this.AddTestCase(nameof(TestISvcKv) + "SvcKv_Cleanup_AllInsertedData", async(o)=>{
 			await CleanupData();
 			return NIL;
 		});
 
-		return Node;
 	}
 
 	/// <summary>
@@ -175,20 +166,9 @@ public partial class TestISvcKv: ITester{
 	/// IList 批核心入口(新範式)測試:
 	/// 直接調 SvcKv 的 IList 重載(不入流式、不切批)，驗證整批一次完成、位置對齊。
 	/// </summary>
-	void RegisterBatGetByOwnerEtIList(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcKv),
-			[typeof(ISvcKv)],
-			[
-				nameof(ISvcKv.OrdGetByOwnerEtKStr),
-				nameof(ISvcKv.OrdGetByOwnerEtKI64),
-				nameof(ISvcKv.OrdSet),
-			],
-			nameof(TestISvcKv)
-		);
-		var R = register.Register;
+	void RegisterBatGetByOwnerEtIList(){
 
-		R("OrdGetByOwnerEtKStr_ImList_Should_KeepOrderAndNullForMiss", async(o)=>{
+		this.AddTestCase(nameof(TestISvcKv) + "OrdGetByOwnerEtKStr_ImList_Should_KeepOrderAndNullForMiss", async(o)=>{
 			var keyA = _token + "_k_a";
 			var got = await SvcKv.OrdGetByOwnerEtKStr(null, [
 				(_ownerA, keyA),
@@ -216,7 +196,7 @@ public partial class TestISvcKv: ITester{
 			return NIL;
 		});
 
-		R("OrdGetByOwnerEtKI64_ImList_Should_KeepOrderAndNullForMiss", async(o)=>{
+		this.AddTestCase(nameof(TestISvcKv) + "OrdGetByOwnerEtKI64_ImList_Should_KeepOrderAndNullForMiss", async(o)=>{
 			var got = await SvcKv.OrdGetByOwnerEtKI64(null, [
 				(_ownerA, 11),
 				(_ownerA, 999_999), // miss
@@ -243,7 +223,7 @@ public partial class TestISvcKv: ITester{
 			return NIL;
 		});
 
-		R("OrdSet_ImList_Should_Upsert_InsertThenUpdate", async(o)=>{
+		this.AddTestCase(nameof(TestISvcKv) + "OrdSet_ImList_Should_Upsert_InsertThenUpdate", async(o)=>{
 			// step 1: IList 版插入(整批一次事務)
 			var key = _token + "_k_upsert";
 			var kv = new PoKv{

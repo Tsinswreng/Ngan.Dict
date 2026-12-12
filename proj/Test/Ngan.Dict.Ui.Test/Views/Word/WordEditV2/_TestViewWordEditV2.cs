@@ -9,7 +9,7 @@ using Tsinswreng.CsTreeTest;
 
 /// 從具體 `ViewWordEditV2` 發起新增、修改及刪除操作，驗證完整前端功能流程。
 /// 每個用例建立獨立 View，並使用真實測試依賴及可清理的唯一種子數據。
-public partial class TestViewWordEditV2: ITester{
+public partial class TestViewWordEditV2: Tester{
 	/// 提供目前測試使用者及資料庫上下文。
 	readonly IFrontendUserCtxMgr UserCtxMgr = GetRSvc<IFrontendUserCtxMgr>();
 
@@ -17,7 +17,7 @@ public partial class TestViewWordEditV2: ITester{
 	readonly IRepo<PoWord, IdWord> RepoWord = GetRSvc<IRepo<PoWord, IdWord>>();
 
 	/// 組裝 `ViewWordEditV2` 的各項具體 View 測試。
-	public partial ITestNode RegisterTestsInto(ITestNode? Node);
+	public override partial void Init();
 
 	/// 建立一個使用測試環境真實 DI 的全新 View，避免不同用例共用控件狀態。
 	protected partial Task<ViewWordEditV2> MkView(CT Ct);

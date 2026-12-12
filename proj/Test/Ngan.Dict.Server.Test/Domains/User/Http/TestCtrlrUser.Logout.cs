@@ -7,16 +7,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Server.Test.Domains.User.Http;
 
 public partial class TestCtrlrUser{
-	public void RegisterLogout(ITestNode node){
-		var register = node.MkTestFnRegister(
-			typeof(TestCtrlrUser),
-			[typeof(CtrlrOpenUser)],
-			[nameof(CtrlrOpenUser.Logout)],
-			nameof(TestCtrlrUser)
-		);
-		var R = register.Register;
+	public void RegisterLogout(){
 
-		R("Logout_Should_UseRealSvcAndReturn200", async(o)=>{
+
+
+		this.AddTestCase(nameof(TestCtrlrUser) + "Logout_Should_UseRealSvcAndReturn200", async(o)=>{
 			var ctrlr = MkCtrlr();
 			var loginResp = await LoginByService(CT.None);
 			var userId = IdUser.Parse(loginResp.UserId);

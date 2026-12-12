@@ -15,16 +15,11 @@ public partial class TestRepo{
 	readonly List<IdKv> _batExistsUpsertCleanupIds = new();
 	IdKv? _batExistsUpsertSoftDeletedId = null;
 
-	void RegisterBatExistsAndUpsert(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestRepo)
-			,[typeof(IRepo<PoKv, IdKv>)]
-			,[]
-		);
-		var R = register.Register;
+	void RegisterBatExistsAndUpsert(){
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdAdd)];
-		R("BatExistsUpsert_Insert_Seed", async(o)=>{
+
+
+		this.AddTestCase("BatExistsUpsert_Insert_Seed", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var a = new PoKv{
 					Id = new IdKv(),
@@ -56,8 +51,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdExistsById)];
-		R("BatExistsById_Existing_NonExisting_Existing", async(o)=>{
+		this.AddTestCase("BatExistsById_Existing_NonExisting_Existing", async(o)=>{
 			if(_batExistsUpsertSeed.Count < 2){
 				throw new Exception("BatExistsUpsert_Insert_Seed not executed");
 			}
@@ -82,8 +76,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdExistsByIdWithDel), nameof(IRepo<PoKv, IdKv>.SoftDelInId)];
-		R("BatExistsByIdWithDel_SoftDeleted_Should_Be_True", async(o)=>{
+		this.AddTestCase("BatExistsByIdWithDel_SoftDeleted_Should_Be_True", async(o)=>{
 			if(_batExistsUpsertSeed.Count < 2){
 				throw new Exception("BatExistsUpsert_Insert_Seed not executed");
 			}
@@ -111,8 +104,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdSet), nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)];
-		R("BatUpsert_Insert_And_Update", async(o)=>{
+		this.AddTestCase("BatUpsert_Insert_And_Update", async(o)=>{
 			if(_batExistsUpsertSeed.Count < 2){
 				throw new Exception("BatExistsUpsert_Insert_Seed not executed");
 			}
@@ -171,8 +163,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdSet), nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)];
-		R("BatUpsert_SoftDeletedSameId_Should_Update_Not_Insert", async(o)=>{
+		this.AddTestCase("BatUpsert_SoftDeletedSameId_Should_Update_Not_Insert", async(o)=>{
 			if(_batExistsUpsertSoftDeletedId is null){
 				throw new Exception("BatExistsByIdWithDel_SoftDeleted_Should_Be_True not executed");
 			}
@@ -210,8 +201,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdHardDelById)];
-		R("BatExistsUpsert_Cleanup_HardDelete", async(o)=>{
+		this.AddTestCase("BatExistsUpsert_Cleanup_HardDelete", async(o)=>{
 			if(_batExistsUpsertCleanupIds.Count == 0){
 				return NIL;
 			}

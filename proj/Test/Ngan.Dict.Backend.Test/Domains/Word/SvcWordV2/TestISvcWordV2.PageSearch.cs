@@ -9,7 +9,7 @@ public partial class TestISvcWordV2{
 	/// 註冊 <see cref="ISvcWordV2.PageSearch"/> 的全部測試用例。
 	/// 用例覆蓋 ID 命中、字首搜尋、排序分頁及軟刪除資產過濾。
 	/// </summary>
-	partial void RegisterPageSearch(ITestNode Node);
+	partial void RegisterPageSearch();
 
 	/// <summary>
 	/// 建立供 <see cref="ISvcWordV2.PageSearch"/> 使用的分頁查詢條件。

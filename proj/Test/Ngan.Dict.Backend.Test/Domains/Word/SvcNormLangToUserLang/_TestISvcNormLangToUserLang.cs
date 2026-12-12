@@ -12,7 +12,7 @@ using Tsinswreng.CsTreeTest;
 
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
-public partial class TestISvcNormLangToUserLang: ITester{
+public partial class TestISvcNormLangToUserLang: Tester{
 	readonly ISvcNormLangToUserLang SvcNormLangToUserLang = GetRSvc<ISvcNormLangToUserLang>();
 	readonly IRepo<PoNormLangToUserLang, IdNormLangToUserLang> RepoNormLangToUserLang = GetRSvc<IRepo<PoNormLangToUserLang, IdNormLangToUserLang>>();
 
@@ -21,34 +21,25 @@ public partial class TestISvcNormLangToUserLang: ITester{
 	str _token = "";
 	readonly List<IdNormLangToUserLang> _ids = [];
 
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node ??= new TestNode();
-		Node.Ordered = true;
+	public override void Init(){
+		TestNode.Ordered = true;
 
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcNormLangToUserLang),
-			[typeof(ISvcNormLangToUserLang), typeof(IRepo<PoNormLangToUserLang, IdNormLangToUserLang>)],
-			[],
-			nameof(TestISvcNormLangToUserLang)
-		);
-		var R = register.Register;
-		R("SvcNormLangToUserLang_Setup_InsertSeedData", async(o)=>{
+		this.AddTestCase(nameof(TestISvcNormLangToUserLang) + "SvcNormLangToUserLang_Setup_InsertSeedData", async(o)=>{
 			await InsertSeedData();
 			return NIL;
 		});
 
-		RegisterGetUserLangByNormLang(Node);
-		RegisterPageNormLangToUserLang(Node);
-		RegisterBatAddNormLangToUserLang(Node);
-		RegisterBatUpdNormLangToUserLang(Node);
-		RegisterBatSoftDelNormLangToUserLang(Node);
+		RegisterGetUserLangByNormLang();
+		RegisterPageNormLangToUserLang();
+		RegisterBatAddNormLangToUserLang();
+		RegisterBatUpdNormLangToUserLang();
+		RegisterBatSoftDelNormLangToUserLang();
 
-		R("SvcNormLangToUserLang_Cleanup_AllInsertedData", async(o)=>{
+		this.AddTestCase(nameof(TestISvcNormLangToUserLang) + "SvcNormLangToUserLang_Cleanup_AllInsertedData", async(o)=>{
 			await CleanupData();
 			return NIL;
 		});
 
-		return Node;
 	}
 
 	static void AssertThrowsErrItem(Exception Ex, IErrNode Expected, str CaseName){

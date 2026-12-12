@@ -10,16 +10,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcUserLang{
-	void RegisterBatAddUserLang(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcUserLang)
-			,[typeof(ISvcUserLang)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcUserLang.OrdAddUserLang)];
+	void RegisterBatAddUserLang(){
 
-		R("BatAddUserLang_Should_CheckOwner_AndTouchBizUpdatedAt", async(o)=>{
+		this.AddTestCase("BatAddUserLang_Should_CheckOwner_AndTouchBizUpdatedAt", async(o)=>{
 			var row = new PoUserLang{
 				Id = new IdUserLang(),
 				Owner = _ownerA,
@@ -48,7 +41,7 @@ public partial class TestISvcUserLang{
 			return NIL;
 		});
 
-		R("BatAddUserLang_Should_ThrowPermissionDenied_WhenOwnerMismatch", async(o)=>{
+		this.AddTestCase("BatAddUserLang_Should_ThrowPermissionDenied_WhenOwnerMismatch", async(o)=>{
 			var row = new PoUserLang{
 				Id = new IdUserLang(),
 				Owner = _ownerB,
@@ -66,7 +59,7 @@ public partial class TestISvcUserLang{
 			return NIL;
 		});
 
-		R("BatAddUserLang_Should_ThrowDataIllegalOrConflict_OnUniqConflict", async(o)=>{
+		this.AddTestCase("BatAddUserLang_Should_ThrowDataIllegalOrConflict_OnUniqConflict", async(o)=>{
 			var uniq = _token + "_add_conflict";
 			var existing = new PoUserLang{
 				Id = new IdUserLang(),

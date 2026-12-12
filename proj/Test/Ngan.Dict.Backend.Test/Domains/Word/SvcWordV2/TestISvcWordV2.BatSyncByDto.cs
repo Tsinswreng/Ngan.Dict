@@ -15,16 +15,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterBatSyncByDto(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.OrdSyncByDto)];
+	void RegisterBatSyncByDto(){
 
-		R("BatSyncByDto_Should_Handle_AllDiffCategoriesInOneBatch", async(o)=>{
+
+
+		this.AddTestCase("BatSyncByDto_Should_Handle_AllDiffCategoriesInOneBatch", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_syncdto_" + Guid.NewGuid().ToString("N");
 			var noChangeRoot = new PoWord{Id = new IdWord(), Owner = owner, Head = token + "_nochange", Lang = "en"};

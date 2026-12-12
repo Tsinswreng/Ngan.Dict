@@ -7,7 +7,7 @@
 // namespace Ngan.Dict.Ui.Test.Views.Word.Learn;
 
 // public partial class TestIViewLearnWord{
-// 	public void RegisterClickStart(ITestNode Node){
+// 	public void RegisterClickStart(){
 // 		var register = Node.MkTestFnRegister(
 // 			typeof(TestIViewLearnWord)
 // 			,[typeof(IViewLearnWord)]

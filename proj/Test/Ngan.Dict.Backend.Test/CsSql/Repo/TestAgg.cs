@@ -20,20 +20,9 @@ public partial class TestRepo{
 	readonly List<IdWordProp> _aggPrevPropIds = new();
 	readonly List<IdWordLearn> _aggPrevLearnIds = new();
 
-	void RegisterAgg(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestRepo)
-			,[
-				typeof(IRepo<PoWord, IdWord>)
-				,typeof(IRepo<PoWordProp, IdWordProp>)
-				,typeof(IRepo<PoWordLearn, IdWordLearn>)
-			]
-			,[]
-		);
-		var R = register.Register;
+	void RegisterAgg(){
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.OrdAddAgg)];
-		R("Agg_Insert_By_BatAddAgg", async(o)=>{
+		this.AddTestCase("Agg_Insert_By_BatAddAgg", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var batch = new List<JnWord>();
 				for(var i = 0; i < 2; i++){
@@ -78,8 +67,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.OrdGetAggByIdWithDel)];
-		R("Agg_BatGet_By_Id", async(o)=>{
+		this.AddTestCase("Agg_BatGet_By_Id", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				throw new Exception("Agg_Insert_By_BatAddAgg not executed");
 			}
@@ -105,8 +93,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.GetAllAgg)];
-		R("Agg_GetAllAgg_Should_Contain_Inserted", async(o)=>{
+		this.AddTestCase("Agg_GetAllAgg_Should_Contain_Inserted", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				throw new Exception("Agg_Insert_By_BatAddAgg not executed");
 			}
@@ -127,8 +114,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.OrdHardUpdAgg)];
-		R("Agg_HardUpd_Should_Replace_Includes", async(o)=>{
+		this.AddTestCase("Agg_HardUpd_Should_Replace_Includes", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				throw new Exception("Agg_Insert_By_BatAddAgg not executed");
 			}
@@ -195,8 +181,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.OrdSoftUpdAgg)];
-		R("Agg_SoftUpd_Should_SoftDelete_Missing", async(o)=>{
+		this.AddTestCase("Agg_SoftUpd_Should_SoftDelete_Missing", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				throw new Exception("Agg_HardUpd_Should_Replace_Includes not executed");
 			}
@@ -256,8 +241,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.SoftDelAggInId)];
-		R("Agg_SoftDelete_Root_And_Includes", async(o)=>{
+		this.AddTestCase("Agg_SoftDelete_Root_And_Includes", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				throw new Exception("Agg_Insert_By_BatAddAgg not executed");
 			}
@@ -289,8 +273,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.OrdGetAggById)];
-		R("Agg_BatGet_By_Id_NonWithDel_Should_Exclude_SoftDeleted", async(o)=>{
+		this.AddTestCase("Agg_BatGet_By_Id_NonWithDel_Should_Exclude_SoftDeleted", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				throw new Exception("Agg_SoftDelete_Root_And_Includes not executed");
 			}
@@ -310,8 +293,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.OrdGetAggByIdWithDel)];
-		R("Agg_BatGet_By_Id_WithDel_Should_Include_SoftDeleted", async(o)=>{
+		this.AddTestCase("Agg_BatGet_By_Id_WithDel_Should_Include_SoftDeleted", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				throw new Exception("Agg_SoftDelete_Root_And_Includes not executed");
 			}
@@ -334,8 +316,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.OrdGetAggById)];
-		R("Agg_BatGet_By_Id_NonWithDel_Should_Exclude_SoftDeleted_Includes_When_Root_Is_Alive", async(o)=>{
+		this.AddTestCase("Agg_BatGet_By_Id_NonWithDel_Should_Exclude_SoftDeleted_Includes_When_Root_Is_Alive", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var owner = new IdUser();
 				var word = new PoWord{
@@ -401,8 +382,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.OrdGetAggByIdWithDel)];
-		R("Agg_BatGet_By_Id_WithDel_Should_Include_SoftDeleted_Includes_When_Root_Is_Alive", async(o)=>{
+		this.AddTestCase("Agg_BatGet_By_Id_WithDel_Should_Include_SoftDeleted_Includes_When_Root_Is_Alive", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var owner = new IdUser();
 				var word = new PoWord{
@@ -462,8 +442,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.GetAllAgg)];
-		R("Agg_GetAllAgg_NonWithDel_Should_Exclude_SoftDeleted", async(o)=>{
+		this.AddTestCase("Agg_GetAllAgg_NonWithDel_Should_Exclude_SoftDeleted", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				throw new Exception("Agg_SoftDelete_Root_And_Includes not executed");
 			}
@@ -482,8 +461,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.GetAllAggWithDel)];
-		R("Agg_GetAllAgg_WithDel_Should_Include_SoftDeleted", async(o)=>{
+		this.AddTestCase("Agg_GetAllAgg_WithDel_Should_Include_SoftDeleted", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				throw new Exception("Agg_SoftDelete_Root_And_Includes not executed");
 			}
@@ -507,8 +485,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.HardDelAggInId)];
-		R("Agg_HardDelete_Root_And_Includes", async(o)=>{
+		this.AddTestCase("Agg_HardDelete_Root_And_Includes", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				throw new Exception("Agg_Insert_By_BatAddAgg not executed");
 			}
@@ -540,8 +517,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [nameof(IRepo<PoWord, IdWord>.HardDelAggInId)];
-		R("Agg_Cleanup_HardDelete", async(o)=>{
+		this.AddTestCase("Agg_Cleanup_HardDelete", async(o)=>{
 			if(_aggWordIds.Count == 0){
 				return NIL;
 			}

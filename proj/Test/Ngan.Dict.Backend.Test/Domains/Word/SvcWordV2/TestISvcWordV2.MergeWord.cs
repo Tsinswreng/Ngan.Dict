@@ -13,20 +13,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterMergeWord(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		register.TesteeFnNames = [
-			nameof(ISvcWordV2.GetWordMergeResult),
-			nameof(ISvcWordV2.MergeWord),
-			nameof(ISvcWordV2.MergeWord_NewDescrAsAdd),
-		];
-		var R = register.Register;
+	void RegisterMergeWord(){
 
-		R("GetWordMergeResult_WhenLocalNotExist_Should_ReturnLocalNotExist", async(o)=>{
+
+
+		this.AddTestCase("GetWordMergeResult_WhenLocalNotExist_Should_ReturnLocalNotExist", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_merge_get_" + Guid.NewGuid().ToString("N");
 			var remote = MkMergeInputWord(owner, token + "_h1", "en", [
@@ -39,7 +30,7 @@ public partial class TestISvcWordV2{
 			return NIL;
 		});
 
-		R("MergeWord_WhenExistingWord_Should_AppendOnlyMissingAssets", async(o)=>{
+		this.AddTestCase("MergeWord_WhenExistingWord_Should_AppendOnlyMissingAssets", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_merge_apply_" + Guid.NewGuid().ToString("N");
 			var head = token + "_h1";
@@ -118,7 +109,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("MergeWord_NewDescrAsAdd_Should_CreateAddLearnsFromNewDescriptions", async(o)=>{
+		this.AddTestCase("MergeWord_NewDescrAsAdd_Should_CreateAddLearnsFromNewDescriptions", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_merge_addlearn_" + Guid.NewGuid().ToString("N");
 			var head = token + "_h1";
@@ -196,7 +187,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("MergeWord_WhenLocalSoftDeleted_Should_RestoreRootEvenWithoutNewAssets", async(o)=>{
+		this.AddTestCase("MergeWord_WhenLocalSoftDeleted_Should_RestoreRootEvenWithoutNewAssets", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_merge_restore_" + Guid.NewGuid().ToString("N");
 			var head = token + "_h1";

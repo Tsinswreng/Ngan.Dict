@@ -8,7 +8,7 @@
 // 	/// 註冊 `WordInfo` 屬性接口測試。
 // 	/// </summary>
 // 	/// <param name="Node">當前測試節點。</param>
-// 	public void RegisterWordInfo(ITestNode Node){
+// 	public void RegisterWordInfo(){
 // 		var register = Node.MkTestFnRegister(
 // 			typeof(TestIViewLearnWord)
 // 			,[typeof(IViewLearnWord)]

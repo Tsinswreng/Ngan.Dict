@@ -16,26 +16,9 @@ using Ngan.Dict.Core.Infra.IF;
 namespace Ngan.Dict.Backend.Test.Domains.StudyPlan;
 
 public partial class TestISvcStudyPlan{
-	void RegisterUpdateSoftDeleteAndRestoreApis(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcStudyPlan)
-			,[typeof(ISvcStudyPlan)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [
-			nameof(ISvcStudyPlan.OrdUpdPreFilter)
-			,nameof(ISvcStudyPlan.OrdUpdWeightArg)
-			,nameof(ISvcStudyPlan.OrdUpdWeightCalculator)
-			,nameof(ISvcStudyPlan.OrdUpdStudyPlan)
-			,nameof(ISvcStudyPlan.OrdSoftDelPreFilter)
-			,nameof(ISvcStudyPlan.OrdSoftDelWeightArg)
-			,nameof(ISvcStudyPlan.OrdSoftDelWeightCalculator)
-			,nameof(ISvcStudyPlan.OrdSoftDelStudyPlan)
-			,nameof(ISvcStudyPlan.RestoreBuiltinStudyPlan)
-		];
+	void RegisterUpdateSoftDeleteAndRestoreApis(){
 
-		R("BatUpdPreFilter_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
+		this.AddTestCase("BatUpdPreFilter_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var mine = new PoPreFilter{
 				Id = new IdPreFilter(),
@@ -86,7 +69,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatUpdWeightArg_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
+		this.AddTestCase("BatUpdWeightArg_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var mine = new PoWeightArg{
 				Id = new IdWeightArg(),
@@ -136,7 +119,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatUpdWeightCalculator_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
+		this.AddTestCase("BatUpdWeightCalculator_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var mine = new PoWeightCalculator{
 				Id = new IdWeightCalculator(),
@@ -181,7 +164,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatUpdStudyPlan_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
+		this.AddTestCase("BatUpdStudyPlan_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var mine = new PoStudyPlan{
 				Id = new IdStudyPlan(),
@@ -226,7 +209,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatSoftDelPreFilter_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
+		this.AddTestCase("BatSoftDelPreFilter_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var mine = new PoPreFilter{
 				Id = new IdPreFilter(),
@@ -273,7 +256,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatSoftDelWeightArg_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
+		this.AddTestCase("BatSoftDelWeightArg_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var mine = new PoWeightArg{
 				Id = new IdWeightArg(),
@@ -320,7 +303,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatSoftDelWeightCalculator_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
+		this.AddTestCase("BatSoftDelWeightCalculator_Should_Throw_PermissionDenied_WhenContainsNonOwnedRows", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var mine = new PoWeightCalculator{
 				Id = new IdWeightCalculator(),
@@ -363,7 +346,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatSoftDelStudyPlan_Should_DeleteRootOnly", async(o)=>{
+		this.AddTestCase("BatSoftDelStudyPlan_Should_DeleteRootOnly", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var preFilter = new PoPreFilter{
 				Id = new IdPreFilter(),
@@ -426,7 +409,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("RestoreBuiltinStudyPlan_Should_SoftDelete_OldBuiltin_And_Rebuild", async(o)=>{
+		this.AddTestCase("RestoreBuiltinStudyPlan_Should_SoftDelete_OldBuiltin_And_Rebuild", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var oldCalc = new PoWeightCalculator{
 				Id = new IdWeightCalculator(),

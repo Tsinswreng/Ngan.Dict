@@ -11,16 +11,11 @@ using Tsinswreng.CsTempus;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterBatUpdPoWord(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.OrdUpdPoWord)];
+	void RegisterBatUpdPoWord(){
 
-		R("BatUpdPoWord_WhenHeadLangUnchanged_Should_UpdateOtherFields_AndReturnOriginalId", async(o)=>{
+
+
+		this.AddTestCase("BatUpdPoWord_WhenHeadLangUnchanged_Should_UpdateOtherFields_AndReturnOriginalId", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_updpo_same_" + Guid.NewGuid().ToString("N");
 			var word = new PoWord{
@@ -62,7 +57,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("BatUpdPoWord_WhenHeadLangChangedToExisting_Should_ReturnMergedTargetId", async(o)=>{
+		this.AddTestCase("BatUpdPoWord_WhenHeadLangChangedToExisting_Should_ReturnMergedTargetId", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_updpo_merge_" + Guid.NewGuid().ToString("N");
 			var src = new PoWord{

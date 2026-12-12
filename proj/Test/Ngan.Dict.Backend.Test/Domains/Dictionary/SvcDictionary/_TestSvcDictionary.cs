@@ -7,7 +7,7 @@ namespace Ngan.Dict.Backend.Test.Domains.Dictionary;
 ///
 /// 此節點不加入通用測試樹，避免一般測試意外產生真實模型呼叫。
 /// 需要評估模型品質時，由呼叫端以目前的 ISvcDictionary 單獨建立並執行此節點。
-public partial class TestISvcDictionary{
+public partial class TestISvcDictionary: Tester{
 	/// 受測服務；測試直接走目前已配置的大模型 API。
 	readonly ISvcDictionary SvcDictionary;
 	/// 每個語義案例的獨立真實模型呼叫次數。
@@ -24,5 +24,5 @@ public partial class TestISvcDictionary{
 	public static partial ITestNode MkNode(ISvcDictionary SvcDictionary);
 
 	/// 在指定節點上註冊 Lookup 評估案例。
-	private partial ITestNode RegisterTestsInto(ITestNode Node);
+	public override partial void Init();
 }

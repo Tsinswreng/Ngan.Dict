@@ -9,7 +9,7 @@ using Ngan.Dict.Core.Model.Po.Kv;
 using Ngan.Dict.Core.Model.Po.Learn_;
 namespace Ngan.Dict.Backend.Test.CsSql.Repo;
 
-public partial class TestRepo : ITester{
+public partial class TestRepo : Tester{
 	/// SQL 命令建立器，讓每個資料庫用例在同一交易上下文中執行。
 	readonly ISqlCmdMkr SqlCmdMkr = GetRSvc<ISqlCmdMkr>();
 
@@ -29,7 +29,7 @@ public partial class TestRepo : ITester{
 	readonly IRepo<PoWordLearn, IdWordLearn> RepoLearn = GetRSvc<IRepo<PoWordLearn, IdWordLearn>>();
 
 	/// 組裝 IRepo 各 API 的測試節點；資料庫用例保持順序執行，避免共享庫互相干擾。
-	public partial ITestNode RegisterTestsInto(ITestNode? Test);
+	public override partial void Init();
 
 	/// 將少量固定測試資料轉成異步序列，對齊 IRepo 的批次 API。
 	private static partial IAsyncEnumerable<T> AsyE<T>(params T[] Items);

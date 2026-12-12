@@ -18,7 +18,7 @@ using Tsinswreng.CsTreeTest;
 
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
-public partial class TestISvcWordV2: ITester{
+public partial class TestISvcWordV2: Tester{
 	readonly ISvcWordV2 SvcWordV2 = GetRSvc<ISvcWordV2>();
 	readonly IRepo<PoWord, IdWord> RepoWord = GetRSvc<IRepo<PoWord, IdWord>>();
 	readonly IRepo<PoWordProp, IdWordProp> RepoProp = GetRSvc<IRepo<PoWordProp, IdWordProp>>();
@@ -29,35 +29,33 @@ public partial class TestISvcWordV2: ITester{
 	readonly IRepo<PoPreFilter, IdPreFilter> RepoPreFilter = GetRSvc<IRepo<PoPreFilter, IdPreFilter>>();
 	readonly ISvcStudyPlan SvcStudyPlan = GetRSvc<ISvcStudyPlan>();
 
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node ??= new TestNode();
-		//Node.Ordered = true;
-		RegisterGetWordsToLearn(Node);
-		RegisterBatAddNewLearnRecord(Node);
-		RegisterSoftDelJnWordInId(Node);
-		RegisterSoftDelPoWordInId(Node);
-		RegisterDelWordPropInId(Node);
-		RegisterDelWordLearnInId(Node);
-		RegisterHardDelSoftDeleted(Node);
-		RegisterLlmDictWordToJnWord(Node);
-		RegisterBatUpdHeadLang(Node);
-		RegisterBatUpdPoWord(Node);
-		RegisterBatChangeId(Node);
-		RegisterBizSyncJnWordByBizId(Node);
-		RegisterBizSyncJnWordByBizId_ImList(Node);
-		RegisterBizSyncJnWordByBizIdFromStream(Node);
-		RegisterBatSyncByDto(Node);
-		RegisterGetAllWordsWithDel(Node);
-		RegisterPackAllWordsWithDel(Node);
-		RegisterUnpackJnWords(Node);
-		RegisterMergeWord(Node);
-		RegisterSyncNoChange(Node);
-		RegisterSyncRemoteIsOlder(Node);
-		RegisterSyncLocalNotExist(Node);
-		RegisterSyncIdNotEqual(Node);
-		RegisterPageSearch(Node);
+	public override void Init(){
+		//TestNode.Ordered = true;
+		RegisterGetWordsToLearn();
+		RegisterBatAddNewLearnRecord();
+		RegisterSoftDelJnWordInId();
+		RegisterSoftDelPoWordInId();
+		RegisterDelWordPropInId();
+		RegisterDelWordLearnInId();
+		RegisterHardDelSoftDeleted();
+		RegisterLlmDictWordToJnWord();
+		RegisterBatUpdHeadLang();
+		RegisterBatUpdPoWord();
+		RegisterBatChangeId();
+		RegisterBizSyncJnWordByBizId();
+		RegisterBizSyncJnWordByBizId_ImList();
+		RegisterBizSyncJnWordByBizIdFromStream();
+		RegisterBatSyncByDto();
+		RegisterGetAllWordsWithDel();
+		RegisterPackAllWordsWithDel();
+		RegisterUnpackJnWords();
+		RegisterMergeWord();
+		RegisterSyncNoChange();
+		RegisterSyncRemoteIsOlder();
+		RegisterSyncLocalNotExist();
+		RegisterSyncIdNotEqual();
+		RegisterPageSearch();
 
-		return Node;
 	}
 
 	Task<TRtn> RunNoTxn<TRtn>(Func<IDbFnCtx, Task<TRtn>> Fn){

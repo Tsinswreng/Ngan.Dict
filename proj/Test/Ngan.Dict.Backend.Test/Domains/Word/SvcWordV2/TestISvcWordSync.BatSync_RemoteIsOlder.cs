@@ -10,16 +10,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterSyncRemoteIsOlder(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordSync)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordSync.OrdSync_RemoteIsOlder)];
+	void RegisterSyncRemoteIsOlder(){
 
-		R("BatSync_RemoteIsOlder_Should_NoOp", async(o)=>{
+
+
+		this.AddTestCase("BatSync_RemoteIsOlder_Should_NoOp", async(o)=>{
 			if(SvcWordV2 is not ISvcWordSync sync){
 				throw new Exception("ISvcWordV2 implementation should also implement ISvcWordSync");
 			}

@@ -12,7 +12,7 @@
 // /// `IViewWordEditV2` 的接口測試主裝配類。
 // /// 專注於頁面契約：子頁暴露、保存/刪除按鈕行為與完成事件。
 // /// </summary>
-// public partial class TestIViewWordEditV2: ITester{
+// public partial class TestIViewWordEditV2: Tester{
 // 	readonly IViewWordEditV2 ViewWordEditV2;
 // 	readonly IFrontendUserCtxMgr UserCtxMgr;
 // 	readonly IRepo<PoWord, IdWord> RepoWord;
@@ -27,13 +27,13 @@
 // 		this.RepoWord = RepoWord;
 // 	}
 
-// 	public ITestNode RegisterTestsInto(ITestNode? Node){
+// 	public override void Init(){
 // 		Node ??= new TestNode();
-// 		Node.Ordered = true;
-// 		Node.IsParallelRecursive = false;
-// 		RegisterPoWordEdit(Node);
-// 		RegisterClickSave(Node);
-// 		RegisterClickDelete(Node);
+// 		TestNode.Ordered = true;
+// 		TestNode.NonParallelizable = false;
+// 		RegisterPoWordEdit();
+// 		RegisterClickSave();
+// 		RegisterClickDelete();
 // 		return Node;
 // 	}
 

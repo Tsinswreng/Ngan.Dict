@@ -12,16 +12,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterSoftDelPoWordInId(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.SoftDelPoWordInId)];
+	void RegisterSoftDelPoWordInId(){
 
-		R("SoftDelPoWordInId_Should_SoftDelete_Only_Root", async(o)=>{
+		this.AddTestCase("SoftDelPoWordInId_Should_SoftDelete_Only_Root", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_soft_root_only_" + Guid.NewGuid().ToString("N");
 			var word = new PoWord{

@@ -14,16 +14,11 @@ using Tsinswreng.CsTempus;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterBizSyncJnWordByBizIdFromStream(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.OrdSyncJnWordByBizIdFromStream)];
+	void RegisterBizSyncJnWordByBizIdFromStream(){
 
-		R("BatSyncJnWordByBizIdFromStream_Should_InsertRemoteWords", async(o)=>{
+
+
+		this.AddTestCase("BatSyncJnWordByBizIdFromStream_Should_InsertRemoteWords", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_sync_stream_" + Guid.NewGuid().ToString("N");
 			var remote1 = MkSyncInput(owner, token + "_h1", "en", token + "_d1");

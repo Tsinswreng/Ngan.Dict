@@ -5,16 +5,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.StudyPlan;
 
 public partial class TestISvcStudyPlan{
-	void RegisterPagePreFilter(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcStudyPlan)
-			,[typeof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(Ngan.Dict.Core.Shared.StudyPlan.Svc.ISvcStudyPlan.PagePreFilter)];
+	void RegisterPagePreFilter(){
 
-		R("PagePreFilter_Search_By_UniqName", async(o)=>{
+
+
+		this.AddTestCase("PagePreFilter_Search_By_UniqName", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var req = new ReqPagePreFilter{
 				PageQry = new PageQry{PageIdx = 0, PageSize = 10, WantTotCnt = false},
@@ -31,7 +26,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("PagePreFilter_Paging_Page0_Page1", async(o)=>{
+		this.AddTestCase("PagePreFilter_Paging_Page0_Page1", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var page0 = await SvcStudyPlan.PagePreFilter(userCtx, new ReqPagePreFilter{
 				PageQry = new PageQry{PageIdx = 0, PageSize = 2, WantTotCnt = false},

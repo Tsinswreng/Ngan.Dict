@@ -5,14 +5,12 @@ using Tsinswreng.CsTreeTest;
 
 namespace Ngan.Dict.Core.Test.Sync.IPacker;
 
-public partial class TestIPacker: ITester{
+public partial class TestIPacker: Tester{
 	readonly IPacker<JnWord> Packer = new Packer<JnWord>();
 
-	public ITestNode RegisterTestsInto(ITestNode? Node){
-		Node ??= new TestNode();
-		RegisterPack(Node);
-		RegisterUnpack(Node);
-		return Node;
+	public override void Init(){
+		RegisterPack();
+		RegisterUnpack();
 	}
 
 	static async IAsyncEnumerable<T> AsyE<T>(params T[] Items){

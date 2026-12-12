@@ -5,15 +5,12 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 
-public class TestDaoWord:ITester{
+public class TestDaoWord:Tester{
 	readonly DaoWord DaoWord = GetRSvc<DaoWord>();
-	public ITestNode RegisterTestsInto(ITestNode? Test){
-		Test??=new TestNode();
-		var R = Test.MkFnRegisterTest(typeof(TestDaoWord), typeof(DaoWord));
-		R("2026_0312_095035", async(o)=>{
+	public override void Init(){
+		this.AddTestCase(nameof(TestDaoWord) + ".2026_0312_095035", async(o)=>{
 			return NIL;
 		});
-		return Test;
 	}
 
 }

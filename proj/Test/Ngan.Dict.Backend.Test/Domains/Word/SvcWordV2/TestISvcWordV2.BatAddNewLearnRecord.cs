@@ -1,3 +1,4 @@
+using Tsinswreng.CsCore;
 using Ngan.Dict.Core.Infra;
 using Ngan.Dict.Core.Model.Po.Learn_;
 using Ngan.Dict.Core.Shared.User.Models.Po.User;
@@ -13,16 +14,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterBatAddNewLearnRecord(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2)
-			,[typeof(ISvcWordV2)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.OrdAddNewLearnRecord)];
+	void RegisterBatAddNewLearnRecord(){
 
-		R("BatAddNewLearnRecord_Should_InsertLearns_And_TouchWordBizUpdatedAt", async(o)=>{
+
+
+		this.AddTestCase("BatAddNewLearnRecord_Should_InsertLearns_And_TouchWordBizUpdatedAt", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_learn_" + Guid.NewGuid().ToString("N");
 			var w1 = new PoWord{Id = new IdWord(), Owner = owner, Head = token + "_w1", Lang = "en", BizUpdatedAt = UnixMs.Zero};
@@ -60,7 +56,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("BatAddNewLearnRecord_WhenInputEmpty_Should_NoOp", async(o)=>{
+		this.AddTestCase("BatAddNewLearnRecord_WhenInputEmpty_Should_NoOp", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_empty_learn_" + Guid.NewGuid().ToString("N");
 			var word = new PoWord{Id = new IdWord(), Owner = owner, Head = token + "_w", Lang = "en", BizUpdatedAt = UnixMs.Zero};

@@ -10,16 +10,9 @@ public partial class TestRepo{
 	readonly List<PoKv> _delInIdEnts = new();
 	readonly List<IdKv> _delInIdIds = new();
 
-	void RegisterDelInId(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestRepo)
-			,[typeof(IRepo<PoKv, IdKv>)]
-			,[]
-		);
-		var R = register.Register;
+	void RegisterDelInId(){
 		
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdAdd)];
-		R("DelInId_Insert_Multi", async(o)=>{
+		this.AddTestCase("DelInId_Insert_Multi", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var ents = new List<PoKv>();
 				for(var i = 0; i < 3; i++){
@@ -47,11 +40,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [
-			nameof(IRepo<PoKv, IdKv>.SoftDelInId)
-			,nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)
-		];
-		R("SoftDelInId", async(o)=>{
+		this.AddTestCase("SoftDelInId", async(o)=>{
 			if(_delInIdIds.Count == 0){
 				throw new Exception("DelInId_Insert_Multi not executed or no ids recorded");
 			}
@@ -79,11 +68,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [
-			nameof(IRepo<PoKv, IdKv>.HardDelInId)
-			,nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)
-		];
-		R("HardDelInId", async(o)=>{
+		this.AddTestCase("HardDelInId", async(o)=>{
 			if(_delInIdIds.Count == 0){
 				throw new Exception("DelInId_Insert_Multi not executed or no ids recorded");
 			}
@@ -102,11 +87,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [
-			nameof(IRepo<PoKv, IdKv>.OrdHardDelById)
-			,nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)
-		];
-		R("DelInId_Cleanup_HardDelete", async(o)=>{
+		this.AddTestCase("DelInId_Cleanup_HardDelete", async(o)=>{
 			if(_delInIdIds.Count == 0){
 				return NIL;
 			}

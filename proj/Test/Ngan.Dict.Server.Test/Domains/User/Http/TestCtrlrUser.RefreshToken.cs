@@ -7,16 +7,11 @@ using Ngan.Dict.Core.Infra.IF;
 namespace Ngan.Dict.Server.Test.Domains.User.Http;
 
 public partial class TestCtrlrUser{
-	public void RegisterRefreshToken(ITestNode node){
-		var register = node.MkTestFnRegister(
-			typeof(TestCtrlrUser),
-			[typeof(CtrlrOpenUser)],
-			[nameof(CtrlrOpenUser.RefreshToken)],
-			nameof(TestCtrlrUser)
-		);
-		var R = register.Register;
+	public void RegisterRefreshToken(){
 
-		R("RefreshToken_Should_UseRealSvcAndReturn200", async(o)=>{
+
+
+		this.AddTestCase(nameof(TestCtrlrUser) + "RefreshToken_Should_UseRealSvcAndReturn200", async(o)=>{
 			var ctrlr = MkCtrlr();
 			var loginResp = await LoginByService(CT.None);
 			var userId = IdUser.Parse(loginResp.UserId);

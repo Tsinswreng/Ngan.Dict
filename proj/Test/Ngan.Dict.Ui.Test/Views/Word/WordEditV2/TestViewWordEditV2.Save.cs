@@ -5,7 +5,7 @@ using Tsinswreng.CsTreeTest;
 /// 驗證使用者透過基本資料表單及真實保存按鈕完成新增與修改。
 public partial class TestViewWordEditV2{
 	/// 註冊保存流程的資料庫結果驗證用例。
-	public partial void RegisterSave(ITestNode Node);
+	public partial void RegisterSave();
 
 	/// 在新增模式下修改詞頭及語言控件並點擊保存後，資料庫應新增內容一致的單詞。
 	/// 此流程同時覆蓋輸入綁定、按鈕接線、真實服務調用及持久化結果。

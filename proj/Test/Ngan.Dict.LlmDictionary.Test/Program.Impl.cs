@@ -13,10 +13,10 @@ namespace Ngan.Dict.LlmDictionary.Test;
 
 internal static partial class Program{
 	/// 固定載入私有設定後，執行一次真實模型詞典評估。
-	private static async partial Task Main(){
+	private static async partial Task<int> Main(){
 		var RepositoryRoot = FindRepositoryRoot(AppContext.BaseDirectory);
 		ConfigurePrivateAppCfg(RepositoryRoot);
-		await RunDictionaryEvaluation();
+		return await RunDictionaryEvaluation();
 	}
 
 	/// 從建置輸出目錄向上搜尋解決方案與私有設定目錄。
@@ -51,7 +51,7 @@ internal static partial class Program{
 	}
 
 	/// 專用進程只組裝詞典服務，避免建立通用測試樹或任何 UI 依賴。
-	private static async partial Task RunDictionaryEvaluation(){
+	private static async partial Task<int> RunDictionaryEvaluation(){
 		var SvcColct = new ServiceCollection();
 		SvcColct
 			.SetupCore()
@@ -62,6 +62,7 @@ internal static partial class Program{
 		using var Scope = SvcProvdr.CreateScope();
 		var SvcDictionary = Scope.ServiceProvider.GetRequiredService<ISvcDictionary>();
 		var Node = TestISvcDictionary.MkNode(SvcDictionary);
-		await new TreeTestExecutor().RunEtPrint(Node, ThrowOnFailed: true);
+		var Summary = await new TreeTestExecutor().RunEtPrint(Node);
+		return Summary.Failed > 0 ? 1 : 0;
 	}
 }

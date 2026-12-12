@@ -24,24 +24,9 @@ public partial class TestISvcStudyPlan{
 		}
 	}
 
-	void RegisterConflictErrCases(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcStudyPlan)
-			,[typeof(ISvcStudyPlan)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [
-			nameof(ISvcStudyPlan.OrdAddPreFilter)
-			,nameof(ISvcStudyPlan.OrdAddWeightArg)
-			,nameof(ISvcStudyPlan.OrdAddWeightCalculator)
-			,nameof(ISvcStudyPlan.OrdUpdPreFilter)
-			,nameof(ISvcStudyPlan.OrdUpdWeightArg)
-			,nameof(ISvcStudyPlan.OrdUpdWeightCalculator)
-			,nameof(ISvcStudyPlan.OrdUpdStudyPlan)
-		];
+	void RegisterConflictErrCases(){
 
-		R("BatAddPreFilter_Should_Throw_AddFailedDataMayConflict_OnUniqConflict", async(o)=>{
+		this.AddTestCase("BatAddPreFilter_Should_Throw_AddFailedDataMayConflict_OnUniqConflict", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var row = new PoPreFilter{
 				Id = new IdPreFilter(),
@@ -62,7 +47,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatAddWeightArg_Should_Throw_AddFailedDataMayConflict_OnUniqConflict", async(o)=>{
+		this.AddTestCase("BatAddWeightArg_Should_Throw_AddFailedDataMayConflict_OnUniqConflict", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var row = new PoWeightArg{
 				Id = new IdWeightArg(),
@@ -83,7 +68,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatAddWeightCalculator_Should_Throw_AddFailedDataMayConflict_OnUniqConflict", async(o)=>{
+		this.AddTestCase("BatAddWeightCalculator_Should_Throw_AddFailedDataMayConflict_OnUniqConflict", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var row = new PoWeightCalculator{
 				Id = new IdWeightCalculator(),
@@ -102,7 +87,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatUpdPreFilter_Should_Throw_UpdateFailedDataMayConflict_OnUniqConflict", async(o)=>{
+		this.AddTestCase("BatUpdPreFilter_Should_Throw_UpdateFailedDataMayConflict_OnUniqConflict", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var row1 = new PoPreFilter{
 				Id = new IdPreFilter(),
@@ -137,7 +122,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatUpdWeightArg_Should_Throw_UpdateFailedDataMayConflict_OnUniqConflict", async(o)=>{
+		this.AddTestCase("BatUpdWeightArg_Should_Throw_UpdateFailedDataMayConflict_OnUniqConflict", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var row1 = new PoWeightArg{
 				Id = new IdWeightArg(),
@@ -172,7 +157,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatUpdWeightCalculator_Should_Throw_UpdateFailedDataMayConflict_OnUniqConflict", async(o)=>{
+		this.AddTestCase("BatUpdWeightCalculator_Should_Throw_UpdateFailedDataMayConflict_OnUniqConflict", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var row1 = new PoWeightCalculator{
 				Id = new IdWeightCalculator(),
@@ -203,7 +188,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("BatUpdStudyPlan_Should_Throw_UpdateFailedDataMayConflict_OnUniqConflict", async(o)=>{
+		this.AddTestCase("BatUpdStudyPlan_Should_Throw_UpdateFailedDataMayConflict_OnUniqConflict", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var row1 = new PoStudyPlan{
 				Id = new IdStudyPlan(),

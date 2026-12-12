@@ -8,16 +8,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Core.Test.Tools.Json.AppJsonSerializerTests;
 
 public partial class TestAppJsonSerializer{
-	void RegisterParse(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestAppJsonSerializer),
-			[typeof(IJsonSerializer)],
-			[nameof(IJsonSerializer.Deserialize)],
-			nameof(TestAppJsonSerializer) + ".Parse."
-		);
-		var R = register.Register;
+	void RegisterParse(){
 
-		R("Parse_Should_RoundTrip_JnWord_And_Keep_FirstJsonEqualAfterReserialize", async(o)=>{
+		this.AddTestCase(nameof(TestAppJsonSerializer) + ".Parse." + "Parse_Should_RoundTrip_JnWord_And_Keep_FirstJsonEqualAfterReserialize", async(o)=>{
 			var src = MkSampleJnWord(ELearn.Rmb);
 			var json1 = JsonSerializer.Serialize(src);
 
@@ -40,7 +33,7 @@ public partial class TestAppJsonSerializer{
 			return NIL;
 		});
 
-		R("Parse_By_Type_Should_RoundTrip_JnWord_And_Keep_FirstJsonEqualAfterReserialize", async(o)=>{
+		this.AddTestCase(nameof(TestAppJsonSerializer) + ".Parse." + "Parse_By_Type_Should_RoundTrip_JnWord_And_Keep_FirstJsonEqualAfterReserialize", async(o)=>{
 			var src = MkSampleJnWord(ELearn.Fgt);
 			var json1 = JsonSerializer.Serialize(src);
 

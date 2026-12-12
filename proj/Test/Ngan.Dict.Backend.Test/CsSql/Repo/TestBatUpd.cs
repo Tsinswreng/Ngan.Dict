@@ -9,16 +9,9 @@ public partial class TestRepo{
 	readonly List<PoKv> _batUpdEnts = new();
 	readonly List<IdKv> _batUpdIds = new();
 
-	void RegisterBatUpd(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestRepo)
-			,[typeof(IRepo<PoKv, IdKv>)]
-			,[]
-		);
-		var R = register.Register;
+	void RegisterBatUpd(){
 
-		register.TesteeFnNames = [nameof(IRepo<PoKv, IdKv>.OrdAdd)];
-		R("BatUpd_Insert_Multi", async(o)=>{
+		this.AddTestCase("BatUpd_Insert_Multi", async(o)=>{
 			return await RunInTxnIfNoCtx(async(Ctx)=>{
 				var ents = new List<PoKv>();
 				for(var i = 0; i < 3; i++){
@@ -46,11 +39,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [
-			nameof(IRepo<PoKv, IdKv>.OrdUpd)
-			,nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)
-		];
-		R("BatUpd_ById", async(o)=>{
+		this.AddTestCase("BatUpd_ById", async(o)=>{
 			if(_batUpdIds.Count == 0){
 				throw new Exception("BatUpd_Insert_Multi not executed or no ids recorded");
 			}
@@ -97,11 +86,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [
-			nameof(IRepo<PoKv, IdKv>.OrdUpdByCodeDict)
-			,nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)
-		];
-		R("BatUpd_ByCodeDict", async(o)=>{
+		this.AddTestCase("BatUpd_ByCodeDict", async(o)=>{
 			if(_batUpdIds.Count == 0){
 				throw new Exception("BatUpd_Insert_Multi not executed or no ids recorded");
 			}
@@ -139,11 +124,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [
-			nameof(IRepo<PoKv, IdKv>.OrdUpdByDbDict)
-			,nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)
-		];
-		R("BatUpd_ByDbDict", async(o)=>{
+		this.AddTestCase("BatUpd_ByDbDict", async(o)=>{
 			if(_batUpdIds.Count == 0){
 				throw new Exception("BatUpd_Insert_Multi not executed or no ids recorded");
 			}
@@ -177,11 +158,7 @@ public partial class TestRepo{
 			});
 		});
 
-		register.TesteeFnNames = [
-			nameof(IRepo<PoKv, IdKv>.OrdHardDelById)
-			,nameof(IRepo<PoKv, IdKv>.OrdGetByIdWithDel)
-		];
-		R("BatUpd_Cleanup_HardDelete", async(o)=>{
+		this.AddTestCase("BatUpd_Cleanup_HardDelete", async(o)=>{
 			if(_batUpdIds.Count == 0){
 				return NIL;
 			}

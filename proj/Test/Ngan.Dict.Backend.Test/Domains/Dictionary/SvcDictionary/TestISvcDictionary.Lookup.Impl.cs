@@ -9,16 +9,11 @@ namespace Ngan.Dict.Backend.Test.Domains.Dictionary;
 /// 每個用例都以固定語言與文本呼叫目前配置的模型，驗證最終解析出的描述內容。
 public partial class TestISvcDictionary{
 	/// 註冊本需求的所有真實模型 Lookup 用例。
-	private partial void RegisterLookup(ITestNode Node){
-		var Register = Node.MkTestFnRegister(
-			typeof(TestISvcDictionary),
-			[typeof(ISvcDictionary)],
-			[nameof(ISvcDictionary.Lookup)]
-		);
-		Register.Register(nameof(Lookup_FrenchSangToChinese_ShouldReturnBloodMeaning), Lookup_FrenchSangToChinese_ShouldReturnBloodMeaning!);
-		Register.Register(nameof(Lookup_SpanishNiToChinese_ShouldReturnSpanishMeaning), Lookup_SpanishNiToChinese_ShouldReturnSpanishMeaning!);
-		Register.Register(nameof(Lookup_FrenchSentenceToChinese_ShouldReturnWholeTranslation), Lookup_FrenchSentenceToChinese_ShouldReturnWholeTranslation!);
-		Register.Register(nameof(Lookup_SpanishSentenceToChinese_ShouldReturnWholeTranslation), Lookup_SpanishSentenceToChinese_ShouldReturnWholeTranslation!);
+	private partial void RegisterLookup(){
+		this.AddTestCase(nameof(Lookup_FrenchSangToChinese_ShouldReturnBloodMeaning), Lookup_FrenchSangToChinese_ShouldReturnBloodMeaning!);
+		this.AddTestCase(nameof(Lookup_SpanishNiToChinese_ShouldReturnSpanishMeaning), Lookup_SpanishNiToChinese_ShouldReturnSpanishMeaning!);
+		this.AddTestCase(nameof(Lookup_FrenchSentenceToChinese_ShouldReturnWholeTranslation), Lookup_FrenchSentenceToChinese_ShouldReturnWholeTranslation!);
+		this.AddTestCase(nameof(Lookup_SpanishSentenceToChinese_ShouldReturnWholeTranslation), Lookup_SpanishSentenceToChinese_ShouldReturnWholeTranslation!);
 	}
 
 	/// 五次併發檢查 fr -> zh 的 sang 均未落入英語 sang 的錯義。

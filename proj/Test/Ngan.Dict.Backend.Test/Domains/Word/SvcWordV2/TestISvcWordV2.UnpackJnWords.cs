@@ -13,16 +13,11 @@ using Tsinswreng.CsTempus;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterUnpackJnWords(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.UnpackJnWords)];
+	void RegisterUnpackJnWords(){
 
-		R("UnpackJnWords_Should_RestorePackedWords", async(o)=>{
+
+
+		this.AddTestCase("UnpackJnWords_Should_RestorePackedWords", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_unpack_" + Guid.NewGuid().ToString("N");
 			var w1 = MkSyncInput(owner, token + "_h1", "en", token + "_d1");

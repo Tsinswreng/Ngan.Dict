@@ -11,16 +11,9 @@ using Tsinswreng.CsTools;
 namespace Ngan.Dict.Core.Test.Tools.Json.AppJsonSerializerTests;
 
 public partial class TestAppJsonSerializer{
-	void RegisterStringify(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestAppJsonSerializer),
-			[typeof(IJsonSerializer)],
-			[nameof(IJsonSerializer.Serialize)],
-			nameof(TestAppJsonSerializer) + ".Stringify."
-		);
-		var R = register.Register;
+	void RegisterStringify(){
 
-		R("Stringify_Should_Map_Enum_And_StrongTypes_As_Scalar_Strings", async(o)=>{
+		this.AddTestCase(nameof(TestAppJsonSerializer) + ".Stringify." + "Stringify_Should_Map_Enum_And_StrongTypes_As_Scalar_Strings", async(o)=>{
 			var src = MkSampleJnWord(ELearn.Add);
 			var json = JsonSerializer.Serialize(src);
 			var root = MustParseJsonToDict(json);

@@ -5,7 +5,7 @@
 // namespace Ngan.Dict.Ui.Test.Views.Word.WordEditV2;
 
 // public partial class TestIViewWordEditV2{
-// 	public void RegisterPoWordEdit(ITestNode Node){
+// 	public void RegisterPoWordEdit(){
 // 		var register = Node.MkTestFnRegister(
 // 			typeof(TestIViewWordEditV2),
 // 			[typeof(IViewWordEditV2)],

@@ -12,7 +12,7 @@
 // /// `IViewLearnWord` 的接口測試主裝配類。
 // /// 這一層只面向頁面契約，不關心具體 View / Vm / Converter 實現細節。
 // /// </summary>
-// public partial class TestIViewLearnWord: ITester{
+// public partial class TestIViewLearnWord: Tester{
 // 	readonly IViewLearnWord ViewLearnWord;
 // 	readonly IFrontendUserCtxMgr UserCtxMgr;
 // 	readonly IRepo<PoWord, IdWord> RepoWord;
@@ -40,17 +40,17 @@
 // 	/// </summary>
 // 	/// <param name="Node">當前測試節點。</param>
 // 	/// <returns>已註冊子測試的節點。</returns>
-// 	public ITestNode RegisterTestsInto(ITestNode? Node){
+// 	public override void Init(){
 // 		Node ??= new TestNode();
 // 		// 頁面接口測試後續會涉及共享狀態與資料準備，先固定為有序單線程。
-// 		Node.Ordered = true;
-// 		Node.IsParallelRecursive = false;
-// 		RegisterClickStart(Node);
-// 		RegisterClickReset(Node);
-// 		RegisterClickWordCard(Node);
-// 		RegisterWordInfo(Node);
-// 		RegisterWordListCards(Node);
-// 		RegisterEventDrivenExamples(Node);
+// 		TestNode.Ordered = true;
+// 		TestNode.NonParallelizable = false;
+// 		RegisterClickStart();
+// 		RegisterClickReset();
+// 		RegisterClickWordCard();
+// 		RegisterWordInfo();
+// 		RegisterWordListCards();
+// 		RegisterEventDrivenExamples();
 // 		return Node;
 // 	}
 

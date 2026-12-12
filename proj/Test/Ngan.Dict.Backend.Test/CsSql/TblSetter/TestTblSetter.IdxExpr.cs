@@ -7,16 +7,9 @@ namespace Ngan.Dict.Backend.Test.CsSql.TblSetter;
 
 public partial class TestTblSetter {
 
-	void RegisterIdxExpr(ITestNode Node) {
-		var register = Node.MkTestFnRegister(
-			typeof(TestTblSetter)
-			,[typeof(ITblSetter<PoKv>)]
-			,[nameof(ITblSetter<PoKv>.FnSetIdx), nameof(ITblSetter<PoKv>.IdxExpr)]
-			,nameof(TestTblSetter)
-		);
-		var R = register.Register;
+	void RegisterIdxExpr() {
 
-		R("IdxExpr_SingleMember_AppendsExactFnSetIdxSql", async(o)=>{
+		this.AddTestCase(nameof(TestTblSetter) + "IdxExpr_SingleMember_AppendsExactFnSetIdxSql", async(o)=>{
 			var s = MkTblSetter();
 			AssertFnSetIdxPointsToDefault(s, "IdxExpr_SingleMember_AppendsExactFnSetIdxSql");
 			var t = s.Tbl;
@@ -34,7 +27,7 @@ ON "Kv" ("KStr")
 			return NIL;
 		});
 
-		R("IdxExpr_CompositeExpression_AppendsExactFnSetIdxSql", async(o)=>{
+		this.AddTestCase(nameof(TestTblSetter) + "IdxExpr_CompositeExpression_AppendsExactFnSetIdxSql", async(o)=>{
 			var s = MkTblSetter();
 			AssertFnSetIdxPointsToDefault(s, "IdxExpr_CompositeExpression_AppendsExactFnSetIdxSql");
 			var t = s.Tbl;
@@ -52,7 +45,7 @@ ON "Kv" ("Owner", "KI64")
 			return NIL;
 		});
 
-		R("IdxExpr_UniqueWhere_MultiExpressions_ExactSqlList", async(o)=>{
+		this.AddTestCase(nameof(TestTblSetter) + "IdxExpr_UniqueWhere_MultiExpressions_ExactSqlList", async(o)=>{
 			var s = MkTblSetter();
 			AssertFnSetIdxPointsToDefault(s, "IdxExpr_UniqueWhere_MultiExpressions_ExactSqlList");
 			var t = s.Tbl;
@@ -83,7 +76,7 @@ WHERE ("DelAt" = 0)
 			return NIL;
 		});
 
-		R("IdxExpr_CustomFnSetIdx_ReceivesParsedColsInOrder", async(o)=>{
+		this.AddTestCase(nameof(TestTblSetter) + "IdxExpr_CustomFnSetIdx_ReceivesParsedColsInOrder", async(o)=>{
 			var s = MkTblSetter();
 			var t = s.Tbl;
 			t.OuterAdditionalSqls.Clear();
@@ -116,7 +109,7 @@ WHERE ("DelAt" = 0)
 			return NIL;
 		});
 
-		R("IdxExpr_EmptyExpressions_AppendsNoSql", async(o)=>{
+		this.AddTestCase(nameof(TestTblSetter) + "IdxExpr_EmptyExpressions_AppendsNoSql", async(o)=>{
 			var s = MkTblSetter();
 			AssertFnSetIdxPointsToDefault(s, "IdxExpr_EmptyExpressions_AppendsNoSql");
 			var t = s.Tbl;

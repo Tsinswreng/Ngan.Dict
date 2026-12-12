@@ -17,16 +17,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcWordV2{
-	void RegisterBatUpdHeadLang(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcWordV2.OrdUpdHeadLang)];
+	void RegisterBatUpdHeadLang(){
 
-		R("BatUpdHeadLang_WhenHeadLangUnchanged_Should_ReturnNullAndNoMove", async(o)=>{
+
+
+		this.AddTestCase("BatUpdHeadLang_WhenHeadLangUnchanged_Should_ReturnNullAndNoMove", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_updhl_same_" + Guid.NewGuid().ToString("N");
 			var word = new PoWord{Id = new IdWord(), Owner = owner, Head = token + "_h1", Lang = "en"};
@@ -49,7 +44,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("BatUpdHeadLang_WhenTargetHeadLangNotExist_Should_UpdateInPlace", async(o)=>{
+		this.AddTestCase("BatUpdHeadLang_WhenTargetHeadLangNotExist_Should_UpdateInPlace", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_updhl_move_" + Guid.NewGuid().ToString("N");
 			var word = new PoWord{Id = new IdWord(), Owner = owner, Head = token + "_old", Lang = "en"};
@@ -78,7 +73,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("BatUpdHeadLang_WhenTargetHeadLangExists_Should_MergeToTargetAndReturnTargetId", async(o)=>{
+		this.AddTestCase("BatUpdHeadLang_WhenTargetHeadLangExists_Should_MergeToTargetAndReturnTargetId", async(o)=>{
 			var owner = new IdUser();
 			var token = "ut_wv2_updhl_merge_" + Guid.NewGuid().ToString("N");
 			var src = new PoWord{Id = new IdWord(), Owner = owner, Head = token + "_src", Lang = "en"};
@@ -132,7 +127,7 @@ public partial class TestISvcWordV2{
 			}
 		});
 
-		R("BatUpdHeadLang_WhenWordIdNotExist_Should_ThrowWordOfIdNotFound", async(o)=>{
+		this.AddTestCase("BatUpdHeadLang_WhenWordIdNotExist_Should_ThrowWordOfIdNotFound", async(o)=>{
 			var owner = new IdUser();
 			var po = new PoWord{Id = new IdWord(), Owner = owner, Head = "ut_wv2_updhl_nf_" + Guid.NewGuid().ToString("N"), Lang = "en"};
 			try{

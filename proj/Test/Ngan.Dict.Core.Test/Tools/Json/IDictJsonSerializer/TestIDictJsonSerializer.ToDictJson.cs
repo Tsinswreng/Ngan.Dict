@@ -7,16 +7,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Core.Test.Tools.Json.IDictJsonSerializer;
 
 public partial class TestIDictJsonSerializer{
-	void RegisterToDictJson(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestIDictJsonSerializer),
-			[typeof(Ngan.Dict.Core.Tools.Json.IDictJsonSerializer)],
-			[nameof(Ngan.Dict.Core.Tools.Json.IDictJsonSerializer.ToDictJson)],
-			nameof(TestIDictJsonSerializer) + ".ToDictJson."
-		);
-		var R = register.Register;
+	void RegisterToDictJson(){
 
-		R("ToDictJson_Should_Convert_JnWord_To_Nested_DictJson", async(o)=>{
+		this.AddTestCase(nameof(TestIDictJsonSerializer) + ".ToDictJson." + "ToDictJson_Should_Convert_JnWord_To_Nested_DictJson", async(o)=>{
 			var src = MkSampleJnWord();
 			var got = Ser.ToDictJson(src);
 			if(got is not IDictionary<str, obj?> root){
@@ -45,7 +38,7 @@ public partial class TestIDictJsonSerializer{
 			return NIL;
 		});
 
-		R("RoundTrip_Should_Keep_Core_Fields_For_JnWord", async(o)=>{
+		this.AddTestCase(nameof(TestIDictJsonSerializer) + ".ToDictJson." + "RoundTrip_Should_Keep_Core_Fields_For_JnWord", async(o)=>{
 			var src = MkSampleJnWord(head: "delta", lang: "de");
 			var dict = Ser.ToDictJson(src);
 			var got = Ser.FromDictJson<JnWord>(dict);

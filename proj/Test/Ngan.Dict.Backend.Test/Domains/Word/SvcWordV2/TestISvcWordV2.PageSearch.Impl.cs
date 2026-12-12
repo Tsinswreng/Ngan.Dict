@@ -17,30 +17,23 @@ public partial class TestISvcWordV2 {
 	/// <summary>
 	/// 將 PageSearch 行為測試掛入測試樹。
 	/// </summary>
-	partial void RegisterPageSearch(ITestNode Node) {
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcWordV2),
-			[typeof(ISvcWordV2)],
-			[]
-		);
-		register.TesteeFnNames = [nameof(ISvcWordV2.PageSearch)];
-		var R = register.Register;
+	partial void RegisterPageSearch() {
 
-		R(nameof(PageSearchWhenRawStrIsWordIdShouldReturnExactWordHit), PageSearchWhenRawStrIsWordIdShouldReturnExactWordHit!);
+		this.AddTestCase(nameof(PageSearchWhenRawStrIsWordIdShouldReturnExactWordHit), PageSearchWhenRawStrIsWordIdShouldReturnExactWordHit!);
 
-		R(nameof(PageSearchWhenRawStrIsPropIdShouldReturnExactPropHitAndRoot), PageSearchWhenRawStrIsPropIdShouldReturnExactPropHitAndRoot!);
+		this.AddTestCase(nameof(PageSearchWhenRawStrIsPropIdShouldReturnExactPropHitAndRoot), PageSearchWhenRawStrIsPropIdShouldReturnExactPropHitAndRoot!);
 
-		R(nameof(PageSearchWhenRawStrIsLearnIdShouldReturnExactLearnHitAndRoot), PageSearchWhenRawStrIsLearnIdShouldReturnExactLearnHitAndRoot!);
+		this.AddTestCase(nameof(PageSearchWhenRawStrIsLearnIdShouldReturnExactLearnHitAndRoot), PageSearchWhenRawStrIsLearnIdShouldReturnExactLearnHitAndRoot!);
 
-		R(nameof(PageSearchWhenPrefixMatchedShouldOrderByHeadAndSliceByPageQry), PageSearchWhenPrefixMatchedShouldOrderByHeadAndSliceByPageQry!);
+		this.AddTestCase(nameof(PageSearchWhenPrefixMatchedShouldOrderByHeadAndSliceByPageQry), PageSearchWhenPrefixMatchedShouldOrderByHeadAndSliceByPageQry!);
 
-		R(nameof(PageSearchWhenRawStrMatchesExactHeadAndHeadPrefixShouldOrderExactFirst), PageSearchWhenRawStrMatchesExactHeadAndHeadPrefixShouldOrderExactFirst!);
+		this.AddTestCase(nameof(PageSearchWhenRawStrMatchesExactHeadAndHeadPrefixShouldOrderExactFirst), PageSearchWhenRawStrMatchesExactHeadAndHeadPrefixShouldOrderExactFirst!);
 
-		R(nameof(PageSearchWhenRawStrMatchesIdAndHeadShouldReturnOnlyIdTier), PageSearchWhenRawStrMatchesIdAndHeadShouldReturnOnlyIdTier!);
+		this.AddTestCase(nameof(PageSearchWhenRawStrMatchesIdAndHeadShouldReturnOnlyIdTier), PageSearchWhenRawStrMatchesIdAndHeadShouldReturnOnlyIdTier!);
 
-		R(nameof(PageSearchWhenExactPropHitReturnedJnWordShouldExcludeOtherSoftDeletedAssets), PageSearchWhenExactPropHitReturnedJnWordShouldExcludeOtherSoftDeletedAssets!);
+		this.AddTestCase(nameof(PageSearchWhenExactPropHitReturnedJnWordShouldExcludeOtherSoftDeletedAssets), PageSearchWhenExactPropHitReturnedJnWordShouldExcludeOtherSoftDeletedAssets!);
 
-		R(nameof(PageSearchWhenPrefixMatchedShouldExcludeSoftDeletedAssets), PageSearchWhenPrefixMatchedShouldExcludeSoftDeletedAssets!);
+		this.AddTestCase(nameof(PageSearchWhenPrefixMatchedShouldExcludeSoftDeletedAssets), PageSearchWhenPrefixMatchedShouldExcludeSoftDeletedAssets!);
 	}
 
 	/// 驗證詞 ID 的精確命中。

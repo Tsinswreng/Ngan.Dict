@@ -6,16 +6,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcNormLangToUserLang{
-	void RegisterPageNormLangToUserLang(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcNormLangToUserLang),
-			[typeof(ISvcNormLangToUserLang)],
-			[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcNormLangToUserLang.PageNormLangToUserLang)];
+	void RegisterPageNormLangToUserLang(){
 
-		R("PageNormLangToUserLang_Should_FilterByOwnerAndSearchTextOnUserLang_AndOrderByBizUpdatedAtDesc", async(o)=>{
+		this.AddTestCase("PageNormLangToUserLang_Should_FilterByOwnerAndSearchTextOnUserLang_AndOrderByBizUpdatedAtDesc", async(o)=>{
 			var req = new ReqPageNormLangToUserLang{
 				PageQry = new PageQry{
 					PageIdx = 0,
@@ -42,7 +35,7 @@ public partial class TestISvcNormLangToUserLang{
 			return NIL;
 		});
 
-		R("PageNormLangToUserLang_Should_FilterByOwnerAndSearchTextOnNormLang_AndOrderByBizUpdatedAtDesc", async(o)=>{
+		this.AddTestCase("PageNormLangToUserLang_Should_FilterByOwnerAndSearchTextOnNormLang_AndOrderByBizUpdatedAtDesc", async(o)=>{
 			var req = new ReqPageNormLangToUserLang{
 				PageQry = new PageQry{
 					PageIdx = 0,

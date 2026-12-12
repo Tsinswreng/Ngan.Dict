@@ -7,16 +7,9 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.Word;
 
 public partial class TestISvcUserLang{
-	void RegisterGetUnregisteredUserLangs(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcUserLang)
-			,[typeof(ISvcUserLang)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [nameof(ISvcUserLang.GetUnregisteredUserLangs)];
+	void RegisterGetUnregisteredUserLangs(){
 
-		R("GetUnregisteredUserLangs_Should_ReturnDistinctMissingLangs", async(o)=>{
+		this.AddTestCase("GetUnregisteredUserLangs_Should_ReturnDistinctMissingLangs", async(o)=>{
 			var langEn = _token + "_ureg_en";
 			var langFr = _token + "_ureg_fr";
 			var langJp = _token + "_ureg_jp";

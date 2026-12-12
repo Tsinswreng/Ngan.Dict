@@ -7,16 +7,11 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Server.Test.Domains.User.Http;
 
 public partial class TestCtrlrUser{
-	public void RegisterAddUser(ITestNode node){
-		var register = node.MkTestFnRegister(
-			typeof(TestCtrlrUser),
-			[typeof(CtrlrOpenUser)],
-			[nameof(CtrlrOpenUser.AddUser)],
-			nameof(TestCtrlrUser)
-		);
-		var R = register.Register;
+	public void RegisterAddUser(){
 
-		R("AddUser_Should_UseRealSvcAndReturn200", async(o)=>{
+
+
+		this.AddTestCase(nameof(TestCtrlrUser) + "AddUser_Should_UseRealSvcAndReturn200", async(o)=>{
 			var ctrlr = MkCtrlr();
 			var ctx = MkHttpCtx();
 			var uniq = "ut_ctrlr_add_" + Guid.NewGuid().ToString("N");

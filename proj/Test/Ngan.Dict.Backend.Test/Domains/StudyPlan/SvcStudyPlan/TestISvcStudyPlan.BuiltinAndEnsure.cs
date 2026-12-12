@@ -9,20 +9,10 @@ using Tsinswreng.CsTreeTest;
 namespace Ngan.Dict.Backend.Test.Domains.StudyPlan;
 
 public partial class TestISvcStudyPlan{
-	void RegisterBuiltinAndEnsureApis(ITestNode Node){
-		var register = Node.MkTestFnRegister(
-			typeof(TestISvcStudyPlan)
-			,[typeof(ISvcStudyPlan)]
-			,[]
-		);
-		var R = register.Register;
-		register.TesteeFnNames = [
-			nameof(ISvcStudyPlan.GetDfltStudyPlan)
-			,nameof(ISvcStudyPlan.EnsureCurStudyPlan)
-		];
+	void RegisterBuiltinAndEnsureApis(){
 		
 		//人工
-		R("DfltWeightCfgJson",async(o)=>{
+		this.AddTestCase("DfltWeightCfgJson",async(o)=>{
 			var cfg = new DfltWeightCfg();
 			var json = JsonS.Serialize(cfg);
 			var dict = ToolJson.JsonStrToDict(json);
@@ -31,7 +21,7 @@ public partial class TestISvcStudyPlan{
 			}
 			return NIL;
 		});
-		R("GetBuiltinStudyPlan_Should_Have_Prefix_And_Defaults", async(o)=>{
+		this.AddTestCase("GetBuiltinStudyPlan_Should_Have_Prefix_And_Defaults", async(o)=>{
 			var userCtx = MkUserCtx(_ownerA);
 			var bo = await SvcStudyPlan.GetDfltStudyPlan(userCtx, CT.None);
 
@@ -65,7 +55,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("EnsureCurStudyPlan_Should_Create_Builtin_When_None", async(o)=>{
+		this.AddTestCase("EnsureCurStudyPlan_Should_Create_Builtin_When_None", async(o)=>{
 			var hasBefore = await SvcStudyPlan.GetCurStudyPlanId(MkUserCtx(_ownerB), CT.None);
 			if(hasBefore is not null){
 				throw new Exception("EnsureCurStudyPlan: user should have no plan before ensure");
@@ -93,7 +83,7 @@ public partial class TestISvcStudyPlan{
 			return NIL;
 		});
 
-		R("EnsureCurStudyPlan_Should_Not_Recreate_When_Exists", async(o)=>{
+		this.AddTestCase("EnsureCurStudyPlan_Should_Not_Recreate_When_Exists", async(o)=>{
 			var curIdBefore = await SvcStudyPlan.GetCurStudyPlanId(MkUserCtx(_ownerA), CT.None);
 			if(curIdBefore is null){
 				throw new Exception("EnsureCurStudyPlan: userA should already have plan from seed data");
