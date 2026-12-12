@@ -1,7 +1,12 @@
 namespace Ngan.Dict.Scripts;
 
-/// Publishes the regular Mono-runtime Ngan.Dict Android APK.
+using Tsinswreng.CsSh;
+using static Tsinswreng.CsSh.ShGlobal;
+
+/// 發布 Ngan.Dict Android APK（常規 Mono 執行時）。
 internal static partial class PublishAndroid{
-	/// Publishes the Android project in Release configuration.
-	internal static partial Task Main(string Root, CancellationToken Ct);
+	internal static async Task Main(ISCtx Ctx, CT Ct){
+		Cd(Ctx.RootDir/"proj/Frontend/Ngan.Dict.Android");
+		await Exe("dotnet", ["publish", "-c", "Release", "-p:AllowMissingPrunePackageData=true"], Ct);
+	}
 }

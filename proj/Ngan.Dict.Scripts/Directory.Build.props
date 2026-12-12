@@ -2,14 +2,15 @@
 	<!-- 本地庫路徑屬性 TswgLibsDir；必須在用到 $(TswgLibsDir) 的 ItemGroup 之前 import。 -->
 	<Import Project="$(MSBuildThisFileDirectory)../../TswgLibs.props" />
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<PublishAot>true</PublishAot>
+		<!-- 腳本不需要 AOT；具體理由見 Ngan.Dict.Scripts.csproj。 -->
+		<PublishAot>false</PublishAot>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	</PropertyGroup>
 	<ItemGroup>
-		<Compile Include="../TypeAlias.cs" />
+		<Compile Include="$(MSBuildThisFileDirectory)TypeAlias.cs" />
 		<!-- 本地庫：與其他模組同一口徑（TswgLibsDir 見 Ngan.Dict/TswgLibs.props） -->
 		<ProjectReference Include="$(TswgLibsDir)CsCore/proj/Tsinswreng.CsCore/Tsinswreng.CsCore.csproj" />
 		<ProjectReference Include="$(TswgLibsDir)CsSh/proj/Tsinswreng.CsSh/Tsinswreng.CsSh.csproj" />
@@ -20,5 +21,4 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.1" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.0" />
 	</ItemGroup>
-	
 </Project>

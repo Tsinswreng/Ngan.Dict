@@ -2,8 +2,8 @@
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
 		<!--If you are willing to use Linux/MacOS native APIs you will need to create 3 projects.
-		One for Linux with net10.0-Linux TFM, one for MacOS with net10.0-macos and one with net10.0 TFM for Linux.-->
-		<TargetFramework>net10.0</TargetFramework>
+		One for Linux with net11.0-Linux TFM, one for MacOS with net11.0-macos and one with net11.0 TFM for Linux.-->
+		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
 		<PublishAot>true</PublishAot>

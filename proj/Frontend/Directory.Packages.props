@@ -8,20 +8,20 @@
 	<ItemGroup>
 		<!-- Avalonia packages -->
 		<!-- Important: keep version in sync! -->
-		<PackageVersion Include="Avalonia" Version="12.1.1" />
-		<PackageVersion Include="Avalonia.Controls.DataGrid" Version="12.1.1" />
+		<PackageVersion Include="Avalonia" Version="12.1.4" />
+		<PackageVersion Include="Avalonia.Controls.DataGrid" Version="12.1.4" />
 		<PackageVersion Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
 		<PackageVersion Include="Avalonia.Markup.Declarative" Version="12.1.1" />
 		<!-- 生成器：提供 .Text(vm, x=>x.X) 這類強型別鏈式方法；版本與 Ngan.Ime 對齊。 -->
 		<PackageVersion Include="MarkupDeclarative.Roslyn4" Version="12.1.0" />
-		<PackageVersion Include="Avalonia.Skia" Version="12.1.1" />
-		<PackageVersion Include="Avalonia.Themes.Fluent" Version="12.1.1" />
-		<PackageVersion Include="Avalonia.Fonts.Inter" Version="12.1.1" />
+		<PackageVersion Include="Avalonia.Skia" Version="12.1.4" />
+		<PackageVersion Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+		<PackageVersion Include="Avalonia.Fonts.Inter" Version="12.1.4" />
 		<PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
-		<PackageVersion Include="Avalonia.Desktop" Version="12.1.1" />
-		<PackageVersion Include="Avalonia.iOS" Version="12.1.1" />
-		<PackageVersion Include="Avalonia.Browser" Version="12.1.1" />
-		<PackageVersion Include="Avalonia.Android" Version="12.1.1" />
+		<PackageVersion Include="Avalonia.Desktop" Version="12.1.4" />
+		<PackageVersion Include="Avalonia.iOS" Version="12.1.4" />
+		<PackageVersion Include="Avalonia.Browser" Version="12.1.4" />
+		<PackageVersion Include="Avalonia.Android" Version="12.1.4" />
 		<PackageVersion Include="AvaloniaEdit.TextMate" Version="12.0.0" />
 		<PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageVersion Include="Live.Avalonia" Version="1.4.1" />

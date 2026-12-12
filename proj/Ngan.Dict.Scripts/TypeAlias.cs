@@ -1,9 +1,3 @@
-#if false
-<ItemGroup>
-	<Compile Include="../TypeAlias.cs" />
-</ItemGroup>
-#endif
-
 #pragma warning disable CS8981
 global using u8 = System.Byte;
 global using i8 = System.SByte;
@@ -28,7 +22,5 @@ namespace Tsinswreng.CsTypeAlias {
 	}
 }
 
-
 //使nil潙空object即可
 //蔿防跨項目不一致、勿自定義public class Nil_{ public static Nil_ Nil = null!; }
-//#pragma warning restore CS8981

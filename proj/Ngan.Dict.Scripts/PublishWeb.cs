@@ -1,10 +1,13 @@
+namespace Ngan.Dict.Scripts;
+
 using Tsinswreng.CsSh;
 using static Tsinswreng.CsSh.ShGlobal;
 
-namespace Ngan.Dict.Scripts;
-
-/// Publishes the Ngan.Dict browser application.
+/// 發布 Ngan.Dict 瀏覽器端。
 internal static partial class PublishWeb{
-	/// Publishes the browser project in Release configuration.
-	internal static partial Task Main(string Root, CancellationToken Ct);
+	internal static async Task Main(ISCtx Ctx, CT Ct){
+		var ProjectDir = Ctx.RootDir/"proj/Frontend/Ngan.Dict.Browser";
+		Cd(ProjectDir);
+		await Exe("dotnet", ["publish", "-c", "Release"], Ct);
+	}
 }

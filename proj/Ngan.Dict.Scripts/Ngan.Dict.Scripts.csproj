@@ -2,16 +2,19 @@
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<!-- 各具名腳本保留 Main(Root, CancellationToken) 供 dispatcher 呼叫；只有 Program.Main 是 CLR entry point。 -->
-		<NoWarn>CS0028</NoWarn>
+		<!-- 各具名腳本保留 Main(ISCtx, CT) 供 dispatcher 呼叫；只有 Program.Main 是 CLR entry point。 -->
+		<NoWarn>$(NoWarn);CS0028</NoWarn>
+		<!-- GenAppJsonCtx 用 Roslyn MSBuildWorkspace 分析專案，而 Roslyn 依賴大量反射與動態代碼，
+		     根本無法 NativeAOT；再者 PublishAot=true 會把 runtimeconfig 的
+		     System.Text.Json 反射開關關掉，害 SDK 的 workload manifest 解析失敗。
+		     腳本本身不需要 AOT（它只是開發期工具），故在此明確關掉。 -->
+		<PublishAot>false</PublishAot>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!-- Roslyn Workspaces：GenAppJsonCtx 用 MSBuildWorkspace 載入 Ngan.Dict.Core 專案、
-		     以語法/語義分析收集標記接口之實現者。 -->
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.8.0" />
 		<PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="4.8.0" />
 		<PackageReference Include="Microsoft.Build.Locator" Version="1.6.10" />
