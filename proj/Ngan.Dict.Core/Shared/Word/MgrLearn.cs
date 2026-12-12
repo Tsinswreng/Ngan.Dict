@@ -172,7 +172,7 @@ public partial class MgrLearn{
 		}catch(Exception e){
 			var appErr = KeysErr.Word.LoadWordCalcWeightFailed.ToErr();
 			appErr.AddErr(e);
-			appErr.AddDebugArgs("Phase=LoadEtCalcWeight");
+			appErr.AddDebugInfo("Phase=LoadEtCalcWeight");
 			Err(appErr);
 		}
 		return NIL;
@@ -207,7 +207,7 @@ public partial class MgrLearn{
 		}catch(Exception e){
 			var appErr = KeysErr.Word.WeightCalcRunFailed.ToErr();
 			appErr.AddErr(e);
-			appErr.AddDebugArgs("Phase=CalcWeight");
+			appErr.AddDebugInfo("Phase=CalcWeight");
 			Err(appErr);
 		}
 
@@ -252,7 +252,7 @@ public partial class MgrLearn{
 				var Result = WeightResult.Results as IAsyncEnumerable<IWordWeightResult>;
 				if(Result is null){
 					throw KeysErr.Word.WeightCalcResultStreamNull.ToErr()
-						.AddDebugArgs(WeightResult.Opt);
+						.AddDebugInfo(WeightResult.Opt);
 				}
 				var dict = new Dictionary<IdWord, IWordWeightResult>();
 				await foreach (var item in Result.WithCancellation(Ct)){

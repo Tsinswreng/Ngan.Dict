@@ -27,6 +27,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Ngan.Dict.Core\proj\Ngan.Dict.Core\Ngan.Dict.Core.csproj" />
+		<ProjectReference Include="$(MSBuildThisFileDirectory)..\Ngan.Dict.Core\Ngan.Dict.Core.csproj" />
 	</ItemGroup>
 </Project>

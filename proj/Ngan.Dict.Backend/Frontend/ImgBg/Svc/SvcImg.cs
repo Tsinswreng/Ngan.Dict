@@ -49,7 +49,7 @@ var CfgDir = CfgAccessor.Get(KeysClientCfg.Background.GalleryDirs)??[];
 		Order = ToolRandom.RandomArrU64(0, (u64)FilePaths.Count-1, (u64)FilePaths.Count);
 }
 catch (System.Exception e){
-	KeysErr.Word.BackgroundImageServiceFailedToInit.ToErr().AddDebugArgs(e);
+	KeysErr.Word.BackgroundImageServiceFailedToInit.ToErr().AddDebugInfo(e);
 }
 		Inited = true;
 	}

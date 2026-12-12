@@ -487,7 +487,7 @@ $"""
 			});
 			if(Doc.RootElement.ValueKind != JsonValueKind.Object){
 				throw KeysErr.Common.ArgErr.ToErr()
-					.AddDebugArgs(nameof(KeysClientCfg.LlmDictionary.ExtraBodyJson), ExtraBodyJson);
+					.AddDebugInfo(nameof(KeysClientCfg.LlmDictionary.ExtraBodyJson), ExtraBodyJson);
 			}
 			// 同名鍵由配置覆蓋默認值：字典賦值即覆蓋語義。
 			ReqBody.Extra ??= [];
@@ -499,7 +499,7 @@ $"""
 		}catch(Exception ex){
 			throw KeysErr.Common.ArgErr.ToErr()
 				.AddErr(ex)
-				.AddDebugArgs(nameof(KeysClientCfg.LlmDictionary.ExtraBodyJson), ExtraBodyJson);
+				.AddDebugInfo(nameof(KeysClientCfg.LlmDictionary.ExtraBodyJson), ExtraBodyJson);
 		}
 	}
 
@@ -537,7 +537,7 @@ $"""
 				rawResponse
 			);
 			throw KeysErr.Dictionary.LlmResponseParseFailed.ToErr()
-				.AddDebugArgs(ex, rawResponse, content);
+				.AddDebugInfo(ex, rawResponse, content);
 		};
 	}
 

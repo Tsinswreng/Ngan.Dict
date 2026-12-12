@@ -18,13 +18,15 @@
 	<ItemGroup>
 		<!-- 前端 UI 庫一律走 TswgLib 本地專案引用（不再用 NuGet 的 0.3.0-alpha／0.0.2-alpha）。
 			 這三件是「寫界面用的糖」，本項目只在這裏宣告一次。 -->
+		<!-- Avln.* 走 NuGet 的 CsCore 0.0.1-alpha，會把舊版帶進圖裏；直接引用本地版，避免前端編譯到舊 API。 -->
+		<ProjectReference Include="$(TswgLibsDir)CsCore/proj/Tsinswreng.CsCore/Tsinswreng.CsCore.csproj" />
 		<ProjectReference Include="$(TswgLibsDir)Avln.Dsl/proj/Tsinswreng.Avln.Dsl/Tsinswreng.Avln.Dsl.csproj" />
 		<ProjectReference Include="$(TswgLibsDir)Avln.Grid/proj/Tsinswreng.Avln.Grid/Tsinswreng.Avln.Grid.csproj" />
 		<ProjectReference Include="$(TswgLibsDir)Avln.Navi/proj/Tsinswreng.Avln.Navi/Tsinswreng.Avln.Navi.csproj" />
 		<!-- <ProjectReference Include="../../../Tsinswreng.CsCore/proj/Tsinswreng.CsCore/Tsinswreng.CsCore.csproj" /> -->
 		<!-- <ProjectReference Include="../../../Tsinswreng.CsTools/proj/Tsinswreng.CsTools/Tsinswreng.CsTools.csproj" /> -->
 		<!-- <ProjectReference Include="../../../Tsinswreng.CsCfg/proj/Tsinswreng.CsCfg/Tsinswreng.CsCfg.csproj" /> -->
-		<ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Ngan.Dict.Core\proj\Ngan.Dict.Core\Ngan.Dict.Core.csproj" />
+		<ProjectReference Include="$(MSBuildThisFileDirectory)..\Ngan.Dict.Core\Ngan.Dict.Core.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

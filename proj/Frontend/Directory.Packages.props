@@ -9,7 +9,7 @@
 		<!-- Avalonia packages -->
 		<!-- Important: keep version in sync! -->
 		<PackageVersion Include="Avalonia" Version="12.1.4" />
-		<PackageVersion Include="Avalonia.Controls.DataGrid" Version="12.1.4" />
+		<PackageVersion Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
 		<PackageVersion Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
 		<PackageVersion Include="Avalonia.Markup.Declarative" Version="12.1.1" />
 		<!-- 生成器：提供 .Text(vm, x=>x.X) 這類強型別鏈式方法；版本與 Ngan.Ime 對齊。 -->

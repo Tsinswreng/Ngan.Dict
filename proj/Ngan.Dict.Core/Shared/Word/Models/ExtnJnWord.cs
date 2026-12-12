@@ -177,7 +177,7 @@ public static class ExtnJnWord{
 			if(JWord.Word.Lang != Lang){
 				throw KeysErr.Word.__NotBelongToLang__
 				.ToErr(JWord.Id, Lang)
-				.AddDebugArgs(JWord);
+				.AddDebugInfo(JWord);
 			}
 			if(Dict.TryGetValue(JWord.Word.Head, out var List)){
 				List.Add(JWord);
@@ -280,7 +280,7 @@ public static class ExtnJnWord{
 	){
 		return KeysErr.Word.__And__IsNotSameUserWord
 		.ToErr(z.Id, Other.Id)
-		.AddDebugArgs(z,Other);
+		.AddDebugInfo(z,Other);
 	}
 
 /// CreatedAt取更早者

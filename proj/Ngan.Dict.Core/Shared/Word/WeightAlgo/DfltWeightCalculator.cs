@@ -59,7 +59,7 @@ public partial class DfltWeightCalculator : IWeightCalctr {
 						}catch(Exception e){
 							throw KeysErr.Word.BuiltinWeightCalcArgParseFailed.ToErr()
 								.AddErr(e)
-								.AddDebugArgs(CalcArg);
+								.AddDebugInfo(CalcArg);
 						}
 					}
 					calc.Init(WeightWord.FromWordForLearn(word));

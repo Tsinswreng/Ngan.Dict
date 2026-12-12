@@ -57,10 +57,10 @@ public class OnlineAudio {
 		}catch(OperationCanceledException) when(Ct.IsCancellationRequested){
 			throw;
 		}catch(HttpRequestException ex){
-			throw KeysErr.Common.NetWorkErr.ToErr().AddErr(ex).AddDebugArgs(req.RequestUri.ToString());
+			throw KeysErr.Common.NetWorkErr.ToErr().AddErr(ex).AddDebugInfo(req.RequestUri.ToString());
 		}catch(TaskCanceledException ex){
 			// HttpClient 超時等也可能走 TaskCanceledException，按網絡錯誤處理。
-			throw KeysErr.Common.NetWorkErr.ToErr().AddErr(ex).AddDebugArgs(req.RequestUri.ToString());
+			throw KeysErr.Common.NetWorkErr.ToErr().AddErr(ex).AddDebugInfo(req.RequestUri.ToString());
 		}
 	}
 

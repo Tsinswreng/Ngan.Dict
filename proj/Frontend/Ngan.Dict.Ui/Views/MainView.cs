@@ -294,7 +294,7 @@ public partial class MainView : UserControl {
 			if(Err.Type is not null){
 				var Str = I18n.Get(Err.Type, Err.Args??[]);
 				ShowDialog(Str);
-				toLog += "\n"+Str+"\n"+str.Join("\n",Err.DebugArgs??[]);
+				toLog += "\n"+Str+"\n"+str.Join("\n",Err.DebugInfo??[]);
 			}
 			toLog += "\n"+Err;
 		}

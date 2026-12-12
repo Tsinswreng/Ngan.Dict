@@ -5,6 +5,7 @@ using Ngan.Dict.Core.Frontend.User;
 using Ngan.Dict.Core.Infra.Url;
 using Ngan.Dict.Core.Tools.Json;
 using Tsinswreng.CsTools;
+using Ngan.Dict.Core.Shared.User.Models.Po.Device;
 using Ngan.Dict.Core.Shared.User.Models.Req;
 using Ngan.Dict.Core.Shared.User.Models.Resp;
 using Ngan.Dict.Core.Infra;

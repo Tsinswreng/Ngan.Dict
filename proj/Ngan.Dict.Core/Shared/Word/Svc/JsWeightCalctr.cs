@@ -129,7 +129,7 @@ public class JsWeightCalctr : IWeightCalctr{
 			var jsWeightResult = JsonSerializer.Deserialize<JsWeightResult>(resultJson);
 			if(jsWeightResult is null){
 				throw KeysErr.Word.JsWeightCalcReturnedInvalidJson.ToErr()
-					.AddDebugArgs(resultJson);
+					.AddDebugInfo(resultJson);
 			}
 			return jsWeightResult.ToWeightResult();
 		}catch(OperationCanceledException){
@@ -141,7 +141,7 @@ public class JsWeightCalctr : IWeightCalctr{
 		}catch(Exception e){
 			throw KeysErr.Word.JsWeightCalcExecFailed.ToErr()
 				.AddErr(e)
-				.AddDebugArgs(new {
+				.AddDebugInfo(new {
 					JsCode = JsCode,
 					HasCalcArg = CalcArg is not null,
 				});

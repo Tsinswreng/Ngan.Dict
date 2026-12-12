@@ -16,7 +16,7 @@ public static class ToolAudioErr{
 			Err.AddErr(Inner);
 		}
 		if(DebugArgs.Length > 0){
-			Err.AddDebugArgs(DebugArgs);
+			Err.AddDebugInfo(DebugArgs);
 		}
 		return Err;
 	}

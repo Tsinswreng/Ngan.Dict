@@ -384,7 +384,7 @@ public partial class SvcStudyPlan:ISvcStudyPlan, IStudyPlanGetter{
 				}catch(Exception e){
 					throw KeysErr.Word.WeightCalcGetStudyPlanFailed.ToErr()
 						.AddErr(e)
-						.AddDebugArgs(poWeightArg.Id, poWeightArg.UniqName, json);
+						.AddDebugInfo(poWeightArg.Id, poWeightArg.UniqName, json);
 				}
 			}
 		}
