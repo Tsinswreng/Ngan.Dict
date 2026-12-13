@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<!-- 本地庫：路徑經 TswgLibsDir（見 Ngan.Dict/TswgLibs.props）。
+			 CsSql 只給核心拼接器；具體方言（sqlite）另引，換數據庫時只動這一行。 -->
+		<ProjectReference Include="$(TswgLibsDir)CsSql/proj/Tsinswreng.CsSql/Tsinswreng.CsSql.csproj" />
+		<ProjectReference Include="$(TswgLibsDir)CsSql/proj/Tsinswreng.CsSql.Sqlite/Tsinswreng.CsSql.Sqlite.csproj" />
+		<ProjectReference Include="$(TswgLibsDir)CsRefl/proj/Tsinswreng.CsRefl/Tsinswreng.CsRefl.csproj" />
+		<!-- 大模型詞典的輸出格式用 jsonr（無轉義 JSON 超集）：heredoc 文本塊免去轉義地承載多行釋義。 -->
+		<ProjectReference Include="$(TswgLibsDir)Jsonr/proj/Tsinswreng.CsJsonr/Tsinswreng.CsJsonr.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+
+	</ItemGroup>
+<!--  -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.8" />
+		<PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.8" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.8" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.8" />
+		<!-- <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" /> -->
+		<PackageReference Include="TestableIO.System.IO.Abstractions.Wrappers" Version="22.1.1" />
+
+		<!-- <PackageReference Include="System.Linq.Async" Version="6.0.1" /> -->
+		<!-- <PackageReference Include="xunit" Version="2.9.2" />	-->
+		<!-- <PackageReference Include="xunit.runner.visualstudio" Version="3.0.0-pre.49" />	-->
+
+
+	</ItemGroup>
+
+
+<!-- <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tasks" Version="9.0.0">
+        <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+</ItemGroup> -->
+
+
+	<!-- <ItemGroup>
+		<PackageReference
+			Include="Microsoft.EntityFrameworkCore.Tasks"
+			Version="9.0.0"
+			PrivateAssets="all"
+			IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive"
+		/>
+	</ItemGroup> -->
+
+
+
+
+
+</Project>

@@ -1,8 +1,0 @@
-obj/
-bin/
-*.sln
-_Ngan.Dict.Server.Http/
-*.sqlite
-*-wal
-*-shm
-wwwroot/

@@ -2,3 +2,8 @@ bin/
 obj/
 .vs/
 
+*.sln
+*.sqlite
+*-wal
+*-shm
+wwwroot/
